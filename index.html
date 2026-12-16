@@ -383,6 +383,125 @@
         background-color: rgba(255, 255, 255, 0.97) !important;
       }
     }
+
+    /* ---------- Controles de idioma y tema (modo claro) ---------- */
+    .lang-btn { color: #5F6368; }
+    .lang-btn.is-active { background-color: #111111; color: #FFFFFF; }
+    .theme-icon-sun { display: none; }
+
+    /* ===================================================================== */
+    /* MODO OSCURO                                                           */
+    /* ===================================================================== */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0A0E0C !important; color: #F0F5F1; }
+    html.dark #deck-viewport { background-color: #0A0E0C; }
+    html.dark #slide-0[class~="bg-white"] { background-color: transparent !important; }
+
+    /* --- Fondo de superficies y tarjetas --- */
+    html.dark [class~="bg-white"] { background-color: #16211C !important; }
+    html.dark [class~="bg-white/95"] { background-color: rgba(15, 21, 18, 0.95) !important; }
+    html.dark [class~="bg-white/90"] { background-color: rgba(15, 21, 18, 0.92) !important; }
+    html.dark [class~="bg-white/80"] { background-color: rgba(255, 255, 255, 0.10) !important; }
+    html.dark [class~="bg-white/10"] { background-color: rgba(255, 255, 255, 0.10) !important; }
+    html.dark [class~="bg-surface"] { background-color: #0F1613 !important; }
+    html.dark [class~="bg-surface/80"] { background-color: #0C1310 !important; }
+    html.dark [class~="bg-surface/60"] { background-color: rgba(255, 255, 255, 0.04) !important; }
+    html.dark [class~="bg-surface/40"] { background-color: rgba(255, 255, 255, 0.035) !important; }
+    html.dark [class~="bg-ink"] { background-color: #1F2C26 !important; }
+    html.dark [class~="bg-mint"] { background-color: #13261D !important; }
+    html.dark [class~="bg-mint/70"] { background-color: #12241B !important; }
+    html.dark [class~="bg-mint/60"] { background-color: #102019 !important; }
+    html.dark [class~="bg-neutral-200"] { background-color: #2A3A32 !important; }
+    html.dark [class~="bg-brandDark"] { background-color: #1E8058 !important; }
+    html.dark [class~="bg-brandDark/30"] { background-color: rgba(144, 221, 105, 0.14) !important; }
+    html.dark [class~="bg-amber-100"] { background-color: rgba(245, 158, 11, 0.18) !important; }
+    html.dark [class~="bg-emerald-100"] { background-color: #173B2C !important; }
+    html.dark [class~="bg-orange-100"] { background-color: #3D2A16 !important; }
+    html.dark [class~="bg-[#EEF5EB]"] { background-color: #10221A !important; }
+    html.dark [class~="bg-[#EAF4E6]"] { background-color: #12261C !important; }
+    html.dark [class~="bg-black/45"] { background-color: rgba(0, 0, 0, 0.62) !important; }
+    html.dark .slide-dot[class~="bg-brandDark"] { background-color: #90DD69 !important; }
+
+    /* --- Textos --- */
+    html.dark [class~="text-ink"] { color: #F0F5F1 !important; }
+    html.dark [class~="text-ink/85"] { color: rgba(240, 245, 241, 0.86) !important; }
+    html.dark [class~="text-muted"] { color: #9DB0A5 !important; }
+    html.dark [class~="text-neutral-800"] { color: #D9E4DE !important; }
+    html.dark [class~="text-neutral-700"] { color: #C6D3CC !important; }
+    html.dark [class~="text-neutral-600"] { color: #AFBDB5 !important; }
+    html.dark [class~="text-neutral-500"] { color: #9BAEA4 !important; }
+    html.dark [class~="text-neutral-400"] { color: #93A59B !important; }
+    html.dark [class~="text-neutral-300"] { color: #C9D5CE !important; }
+    html.dark [class~="text-neutral-200"] { color: #DCE6E0 !important; }
+    html.dark [class~="text-brandDark"] { color: #6FD2A1 !important; }
+    html.dark [class~="text-amber-800"],
+    html.dark [class~="text-amber-900"] { color: #F3C67E !important; }
+
+    /* --- Acentos que conservan texto oscuro --- */
+    html.dark [class~="bg-brandLight"] { background-color: #90DD69 !important; color: #0C150F !important; }
+    html.dark [class~="bg-brandLight"] [class~="text-ink"],
+    html.dark [class~="bg-brandLight"] svg[class~="text-ink"] { color: #0C150F !important; }
+    html.dark [class~="bg-brandLight/40"] { background-color: rgba(144, 221, 105, 0.20) !important; color: #C8F2AC !important; }
+    html.dark [class~="bg-black"] { background-color: #90DD69 !important; color: #0C150F !important; }
+
+    /* --- Bordes y divisores --- */
+    html.dark [class~="border-neutral-200"] { border-color: #2C3B32 !important; }
+    html.dark [class~="border-neutral-200/90"],
+    html.dark [class~="border-neutral-200/80"],
+    html.dark [class~="border-neutral-200/70"],
+    html.dark [class~="border-neutral-200/60"] { border-color: rgba(255, 255, 255, 0.10) !important; }
+    html.dark [class~="border-neutral-100"] { border-color: rgba(255, 255, 255, 0.06) !important; }
+    html.dark [class~="border-neutral-300"] { border-color: rgba(255, 255, 255, 0.16) !important; }
+    html.dark [class~="border-black/[0.07]"],
+    html.dark [class~="border-black/[0.08]"] { border-color: rgba(255, 255, 255, 0.10) !important; }
+    html.dark [class~="border-ink"] { border-color: rgba(240, 245, 241, 0.55) !important; }
+    html.dark [class~="border-brandDark/15"] { border-color: rgba(144, 221, 105, 0.22) !important; }
+    html.dark [class~="border-brandDark/20"] { border-color: rgba(144, 221, 105, 0.28) !important; }
+    html.dark [class~="border-brandDark/25"] { border-color: rgba(144, 221, 105, 0.34) !important; }
+    html.dark [class~="border-brandDark/30"] { border-color: rgba(144, 221, 105, 0.40) !important; }
+    html.dark [class~="divide-neutral-200"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.09) !important; }
+
+    /* --- Estados hover --- */
+    html.dark [class~="hover:bg-white"]:hover { background-color: #B9EBA0 !important; color: #0C150F !important; }
+    html.dark [class~="hover:bg-brandDark"]:hover { background-color: #1E8058 !important; color: #FFFFFF !important; }
+    html.dark [class~="hover:bg-ink"]:hover { background-color: #26352E !important; }
+    html.dark [class~="hover:bg-surface"]:hover { background-color: #1B2621 !important; }
+    html.dark [class~="hover:bg-surface/60"]:hover { background-color: rgba(255, 255, 255, 0.05) !important; }
+    html.dark [class~="hover:bg-neutral-200"]:hover { background-color: #26342D !important; }
+    html.dark [class~="hover:bg-brandLight/40"]:hover { background-color: rgba(144, 221, 105, 0.18) !important; }
+    html.dark [class~="hover:text-black"]:hover { color: #FFFFFF !important; }
+
+    /* --- Elementos gráficos de la portada --- */
+    html.dark .marker-highlight {
+      background: linear-gradient(180deg, transparent 86%, #90DD69 86%, #90DD69 100%);
+      padding: 0 0.06em;
+    }
+    html.dark .hero-halo {
+      background: radial-gradient(closest-side, rgba(144, 221, 105, 0.24), rgba(40, 144, 95, 0.20) 56%, rgba(10, 14, 12, 0) 78%);
+    }
+    html.dark .hero-fade {
+      background-image: linear-gradient(to top, #0A0E0C, rgba(10, 14, 12, 0.72), transparent) !important;
+    }
+    html.dark #slide-0 [class~="glass-chip"] {
+      background-color: rgba(15, 21, 18, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    html.dark .eval-box {
+      background-image: linear-gradient(135deg, #13261D 0%, #111C17 55%, #0F1714 100%) !important;
+      border-color: rgba(144, 221, 105, 0.25) !important;
+      color: #D9E4DE !important;
+    }
+
+    /* --- Menú móvil, controles y sliders --- */
+    html.dark .mobile-nav-item.is-active { background-color: #90DD69; color: #0C150F; }
+    html.dark .mobile-nav-item.is-active .mobile-nav-num { background-color: #0C150F; color: #90DD69; }
+    html.dark .mobile-nav-item:hover:not(.is-active) { background-color: rgba(255, 255, 255, 0.06); }
+    html.dark .lang-btn { color: #A9B8B0; }
+    html.dark .lang-btn.is-active { background-color: #90DD69; color: #0C150F; }
+    html.dark .theme-icon-sun { display: block; }
+    html.dark .theme-icon-moon { display: none; }
+    html.dark input[type="range"]::-webkit-slider-runnable-track { background: #2C3B33; }
+    html.dark input[type="range"]::-webkit-slider-thumb { background: #63C995; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
   </style>
 </head>
 <body class="antialiased selection:bg-brandLight selection:text-ink">
@@ -439,8 +558,20 @@
         </button>
       </div>
 
-      <!-- Derecha: menú de etapas (móvil/tablet) + botón Marco Lógico -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Derecha: idioma + tema + menú de etapas (móvil/tablet) + botón Marco Lógico -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- Selector de idioma -->
+        <div id="lang-switch" role="group" aria-label="Idioma / Language" class="flex items-center bg-surface border border-neutral-200/80 rounded-full p-0.5">
+          <button type="button" data-lang="es" onclick="setLanguage('es')" aria-label="Español" title="Español" aria-pressed="true" class="lang-btn is-active px-2 py-1 rounded-full text-[10px] font-extrabold leading-none transition-all">ES</button>
+          <button type="button" data-lang="en" onclick="setLanguage('en')" aria-label="English" title="English" aria-pressed="false" class="lang-btn px-2 py-1 rounded-full text-[10px] font-extrabold leading-none transition-all">EN</button>
+        </div>
+
+        <!-- Botón de modo oscuro -->
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" data-no-i18n aria-label="Activar modo oscuro" title="Activar modo oscuro" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-neutral-200/80 bg-surface hover:bg-neutral-200 text-ink flex items-center justify-center transition-all shrink-0">
+          <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
         <div class="relative lg:hidden">
           <button id="nav-menu-btn" onclick="toggleNavMenu(event)" aria-expanded="false" aria-controls="nav-menu" class="px-3 py-1.5 rounded-full bg-surface hover:bg-neutral-200 border border-neutral-200/80 text-[11px] sm:text-xs font-bold text-ink transition-all whitespace-nowrap flex items-center gap-1">
             <span>Etapas</span>
@@ -483,7 +614,7 @@
           </div>
         </div>
 
-        <button onclick="openAnnexModal('marco')" class="px-3 sm:px-3.5 py-1.5 rounded-full border border-neutral-300 bg-white hover:bg-surface text-[11px] sm:text-xs font-semibold text-ink transition-all whitespace-nowrap">
+        <button onclick="openAnnexModal('marco')" class="hidden min-[430px]:inline-block px-3 sm:px-3.5 py-1.5 rounded-full border border-neutral-300 bg-white hover:bg-surface text-[11px] sm:text-xs font-semibold text-ink transition-all whitespace-nowrap">
           Marco Lógico
         </button>
       </div>
@@ -690,8 +821,8 @@
                   alt="Martin Segovia — Cofundador y CEO de Eat for less"
                   class="hero-photo-desktop relative z-10 select-none"
                 />
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white via-white/70 to-transparent z-20"></div>
-                <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-sm border border-black/[0.08] rounded-full pl-1.5 pr-3 py-1 shadow-pill flex items-center gap-2 whitespace-nowrap">
+                <div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white via-white/70 to-transparent z-20"></div>
+                <div class="glass-chip absolute bottom-1.5 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-sm border border-black/[0.08] rounded-full pl-1.5 pr-3 py-1 shadow-pill flex items-center gap-2 whitespace-nowrap">
                   <svg viewBox="0 0 120 120" class="w-5 h-5 rounded-md shrink-0" aria-hidden="true"><use href="#efl-icon"/></svg>
                   <span class="font-display font-extrabold text-[11px] text-ink">Martin Segovia</span>
                   <span class="text-[10px] font-semibold text-muted">· Cofundador y CEO</span>
@@ -714,7 +845,7 @@
                 alt="Martin Segovia — Cofundador y CEO de Eat for less"
                 class="hero-photo-compact relative z-10 mx-auto select-none"
               />
-              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur-sm border border-black/[0.08] rounded-full pl-1.5 pr-3 py-1 shadow-pill flex items-center gap-2 whitespace-nowrap">
+              <div class="glass-chip absolute bottom-2 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur-sm border border-black/[0.08] rounded-full pl-1.5 pr-3 py-1 shadow-pill flex items-center gap-2 whitespace-nowrap">
                 <svg viewBox="0 0 120 120" class="w-5 h-5 rounded-md shrink-0" aria-hidden="true"><use href="#efl-icon"/></svg>
                 <span class="font-display font-extrabold text-[11px] text-ink">Martin Segovia</span>
                 <span class="text-[10px] font-semibold text-muted">· Cofundador y CEO</span>
@@ -776,10 +907,10 @@
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+              <p data-i18n-block="slide1p1" class="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 <strong>Eat for less</strong> no nació en una sala de juntas, sino en las calles de <strong>Gaithersburg / Montgomery Village</strong>. Martin Segovia — inmigrante salvadoreño con experiencia previa en diseño de proyectos en El Salvador— vivió de primera mano la realidad del trabajo local y de manejar como driver de delivery en Maryland.
               </p>
-              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed mt-2.5">
+              <p data-i18n-block="slide1p2" class="text-xs sm:text-sm text-neutral-700 leading-relaxed mt-2.5">
                 Desde el asiento del conductor observó día tras día el mismo ciclo: las grandes plataformas extraen el valor de cada pedido fuera del vecindario; <strong>pierden primero los drivers</strong> sin claridad de cuánto les queda tras gasolina y desgaste, <strong>pierden los restaurantes locales</strong> con comisiones sobre el total y <strong>pierden los clientes</strong> con cargos opacos.
               </p>
             </div>
@@ -799,7 +930,7 @@
               <blockquote class="font-display font-extrabold text-xl sm:text-2xl leading-snug tracking-tight text-white">
                 “¿Qué pasa si el reparto es simple, visible y justo desde el diseño?”
               </blockquote>
-              <p class="text-xs text-neutral-300 mt-3 leading-relaxed">
+              <p data-i18n-block="slide1dark" class="text-xs text-neutral-300 mt-3 leading-relaxed">
                 En lugar de competir como otra app de descuentos, EFL rediseñó la arquitectura económica desde la raíz: comisión baja del <strong>10% solo comida</strong>, <strong>$1.80/milla + 100% propina</strong> para el driver y un <strong>fondo cooperativo del 50%</strong> de la utilidad neta.
               </p>
             </div>
@@ -871,7 +1002,7 @@
           <h2 class="font-display font-extrabold text-[26px] leading-[1.12] sm:text-[42px] lg:text-5xl tracking-tight text-ink">
             Las plataformas grandes drenan la economía local.
           </h2>
-          <p class="text-xs sm:text-sm text-muted max-w-4xl mt-2 leading-relaxed">
+          <p data-i18n-block="slide2intro" class="text-xs sm:text-sm text-muted max-w-4xl mt-2 leading-relaxed">
             <strong>La idea en una frase:</strong> Eat for less es una plataforma local de delivery diseñada para que <strong>el dinero se quede en casa</strong>: en los drivers y en los restaurantes de la comunidad, no en una corporación lejana. No busca competir de frente con las plataformas grandes; busca probar, en pequeño y en un solo barrio de Gaithersburg / Montgomery Village, que una plataforma puede cobrar poco, decirlo claro en la pantalla y repartir parte de su ganancia con quienes hacen el trabajo.
           </p>
         </div>
@@ -1124,7 +1255,7 @@
 
             <div class="mt-3.5 sm:mt-4 pt-3 border-t border-neutral-200/80 bg-white/90 rounded-2xl p-3.5">
               <span class="text-[11px] font-bold uppercase tracking-wider text-ink">Lo que falta antes del lanzamiento (dicho honesto):</span>
-              <p class="text-xs text-muted mt-1 leading-relaxed">
+              <p data-i18n-block="slide4honest" class="text-xs text-muted mt-1 leading-relaxed">
                 Es una prueba interna, no un lanzamiento comercial. Quedan ajustes en curso: <strong>mejorar la interfaz del restaurante</strong>, incorporar <strong>opción de extras en los platos</strong> y <strong>verificar que el reparto del envío se descuente exactamente</strong> como está diseñado en cada orden.
               </p>
             </div>
@@ -1209,7 +1340,7 @@
                 </div>
               </div>
 
-              <div class="bg-gradient-to-br from-mint via-[#F1FAEB] to-[#FBFEF9] border border-brandDark/20 rounded-2xl p-3.5 text-xs text-neutral-800 space-y-1.5">
+              <div class="eval-box bg-gradient-to-br from-mint via-[#F1FAEB] to-[#FBFEF9] border border-brandDark/20 rounded-2xl p-3.5 text-xs text-neutral-800 space-y-1.5">
                 <p><strong class="text-brandDark">Qué se evalúa:</strong> órdenes completadas, ganancia real por milla del driver después de gasolina, ingreso de la plataforma por orden, tiempos de entrega y si clientes y restaurantes repiten.</p>
                 <p><strong class="text-brandDark">Escala controlada:</strong> sin límite de restaurantes ni drivers inscritos (corre natural); al empezar a invitar clientes se apunta a 6 locales en la misma zona y ~15 drivers inscritos (menos activos por franja para que cada driver vea movimiento real).</p>
               </div>
@@ -1224,7 +1355,7 @@
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-brandDark">5 Líneas Presupuestarias a Cotizar</span>
               <h3 class="font-display font-extrabold text-lg sm:text-xl text-ink mt-0.5 mb-2.5">Apoyo técnico y financiero por 3 meses</h3>
-              <p class="text-xs text-muted mb-3 leading-relaxed">
+              <p data-i18n-block="slide5dest" class="text-xs text-muted mb-3 leading-relaxed">
                 Destino claro: <strong>1) Campaña publicitaria local</strong> y <strong>2) Equipo técnico y de operación durante los 3 meses</strong>. El monto no se inventa: se cierra con cotizaciones de estas 5 líneas:
               </p>
 
@@ -1603,235 +1734,38 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT AUTOCONTENIDO                                              -->
-  <!-- ===================================================================== -->
-  <script>
-    const slideTitles = [
-      '00 / 06 · Portada · La Idea',
-      '01 / 06 · La Historia',
-      '02 / 06 · El Problema',
-      '03 / 06 · Cómo Reparte EFL',
-      '04 / 06 · Lo que Avanzó',
-      '05 / 06 · El Piloto de 3 Meses',
-      '06 / 06 · Equipo y Apoyo'
-    ];
+      <script>
+    const EN_MAP = {"Inicio":"Home","La Historia":"The Story","El Problema":"The Problem","Cómo Reparte":"How It Splits","Lo que Avanzó":"What's Built","El Piloto":"The Pilot","Equipo":"Team","Etapas":"Stages","Recorrido de la propuesta":"Proposal walkthrough","Portada · La Idea":"Cover · The Idea","Cómo Reparte EFL":"How EFL Splits","El Piloto de 3 Meses":"The 3-Month Pilot","Equipo y Apoyo":"Team & Support","Marco Lógico y Glosario":"Logical Framework & Glossary","Marco Lógico":"Logical Framework","El delivery local donde el dinero se queda en casa":"Local delivery where the money stays at home","Plataforma local con visión cooperativa en Gaithersburg, Maryland — diseñada desde la calle para drivers y restaurantes de la comunidad.":"A local platform with a cooperative vision in Gaithersburg, Maryland — designed from the street up for drivers and restaurants in the community.","Reparto claro":"Clear split","Orden Local":"Local Order","$2.00 / milla":"$2.00 / mile","100% Propina":"100% Tip","El dinero se queda en casa.":"The money stays at home.","Drivers y restaurantes locales conservan lo que producen.":"Local drivers and restaurants keep what they earn.","Local & Justo":"Local & Fair","10% Comisión":"10% Commission","Solo sobre la comida. Sin drenaje corporativo.":"Food only. No corporate drain.","App Restaurante":"Restaurant App","Gestión de pedidos y tiempos reales":"Order and real-time prep management","● Partner EFL":"● EFL Partner","Pedidos activos":"Active orders","#MAR-1 · Orden local":"#MAR-1 · Local order","Listo 12m":"Ready 12m","#MAR-2 · En cocina":"#MAR-2 · In kitchen","Prep 8m":"Prep 8m","App Driver:":"Driver App:","Una orden a la vez":"One order at a time","$1.80 por milla + 100% propina":"$1.80 per mile + 100% tip","Fondo cooperativo":"Cooperative Fund","Fondo del 50% de la utilidad neta para los drivers activos.":"50% of net profit goes to active drivers.","Visión cooperativa real en Montgomery County.":"Real cooperative vision in Montgomery County.","Ganancias":"Earnings","Fondo 50%":"50% Fund","· Cofundador y CEO":"· Co-founder & CEO","Restaurante":"Restaurant","10% solo comida":"10% on food only","Sin comisión sobre el envío ni el total.":"No commission on delivery or the total.","Driver":"Driver","$1.80 driver + $0.20 EFL · 100% propina.":"$1.80 driver + $0.20 EFL · 100% tip.","Cooperativa":"Cooperative","Fondo del 50%":"50% Fund","De la utilidad neta para drivers activos.":"Of net profit for active drivers.","En marcha":"Live","Primera orden completa · 12 Dic 2026.":"First complete order · Dec 12, 2026.","Etapa 01 / 06 — La Historia: Por qué nace Eat for less":"Stage 01 / 06 — The Story: Why Eat for less exists","El Origen Real · No desde una oficina":"The Real Origin · Not from an office","Martin Segovia: experiencia en proyectos y ruta diaria en Maryland":"Martin Segovia: project experience and daily routes in Maryland","Propósito: que el dinero se quede en casa":"Purpose: keep the money at home","Drivers + Restaurantes de la comunidad":"Community Drivers + Restaurants","La Pregunta Fundacional":"The Founding Question","“¿Qué pasa si el reparto es simple, visible y justo desde el diseño?”":"“What if the split were simple, visible, and fair by design?”","De la idea a la prueba real en barrio":"From idea to a real neighborhood test","Ver El Problema →":"See The Problem →","Línea de Tiempo del Nacimiento de EFL":"Timeline: How EFL Was Born","3 Hitos Clave":"3 Key Milestones","Raíces y Trayectoria":"Roots & Background","De El Salvador a Maryland":"From El Salvador to Maryland","Experiencia formulando proyectos comunitarios en El Salvador aplicada al ecosistema laboral y gastronómico de Gaithersburg.":"Experience designing community projects in El Salvador, applied to Gaithersburg's labor and restaurant ecosystem.","Trabajo de Campo":"Field Work","Diagnóstico desde el asiento del conductor":"Diagnosis from the driver's seat","Manejando entregas en Maryland, Martin identifica el drenaje de comisiones y diseña una regla de reparto visible y cooperativa.":"Delivering in Maryland, Martin identifies how commissions drain earnings and designs a visible, cooperative split rule.","12 Dic 2026 · Validación":"Dec 12, 2026 · Validation","Prueba MAR-1 con Kevin Segovia":"MAR-1 test with Kevin Segovia","Kevin Segovia desarrolla y diseña las 3 apps, la administración está en definición y Martin ejecuta la primera orden completa de principio a fin.":"Kevin Segovia develops and designs the 3 apps, administration is still being defined, and Martin executes the first complete order end to end.","Etapa 02 / 06 — El Problema":"Stage 02 / 06 — The Problem","Las plataformas grandes drenan la economía local.":"Big platforms drain the local economy.","Restaurantes Locales":"Local Restaurants","Comisiones altas sobre el total":"High commissions on the total","El restaurante local paga comisiones altas, calculadas sobre el total de la orden, drenando el margen de cada comida preparada en el barrio.":"Local restaurants pay high commissions calculated on the whole order, draining the margin of every meal prepared in the neighborhood.","Propuesta EFL: 10% solo sobre la comida":"EFL proposal: 10% on food only","Drivers Repartidores":"Delivery Drivers","Opacidad por milla tras gasolina y desgaste":"Opaque per-mile pay after gas and wear","Desde la experiencia directa del cofundador y CEO como driver: el repartidor muchas veces no sabe con claridad cuánto le queda por milla después de gasolina y desgaste del carro.":"From the co-founder and CEO's firsthand experience as a driver: couriers often do not know clearly how much is left per mile after gas and vehicle wear.","Propuesta EFL: $1.80/mi + 100% propina + Fondo 50%":"EFL proposal: $1.80/mi + 100% tip + 50% Fund","Clientes de la Comunidad":"Community Customers","Cargos ocultos al cliente":"Hidden customer fees","El cliente paga cargos que no entiende. Pierden primero los drivers y luego los clientes; la corporación lejana siempre gana.":"Customers pay fees they don't understand. Drivers lose first and customers next; the distant corporation always wins.","Propuesta EFL: Reparto visible y 1 driver = 1 orden":"EFL proposal: Visible split and 1 driver = 1 order","Pregunta de Fondo":"Core Question","“¿Qué pasa si el reparto es simple, visible y justo desde el diseño para que el dinero no se vaya?”":"“What if the split were simple, visible, and fair by design so the money doesn't leave?”","Ver Cómo Reparte EFL →":"See How EFL Splits It →","Etapa 03 / 06 — Cómo Reparte EFL & Visión Cooperativa":"Stage 03 / 06 — How EFL Splits It & Cooperative Vision","Reparto visible en pantalla y simulador en vivo.":"A visible split on screen and a live simulator.","No sobre el delivery ni sobre el total de la orden.":"Not on delivery or on the order total.","Envío Transparente":"Transparent Delivery","$2.00 por milla":"$2.00 per mile","para el driver y":"to the driver and","para la plataforma.":"to the platform.","Propina Íntegra":"Full Tip","100% del driver":"100% for the driver","La propina llega completa a quien hace el trabajo.":"The tip reaches in full the person doing the work.","Sin Subsidios":"No Subsidies","1 driver = 1 orden":"1 driver = 1 order","El cliente bueno no subsidia una orden mala.":"Good customers don't subsidize bad orders.","Primer Paso Cooperativo · LLC en Maryland":"First Cooperative Step · Maryland LLC","Fondo del 50% de la utilidad neta anual":"50% fund of annual net profit","Reservado para los drivers activos al cierre del año. Estructura legal definida con asistencia técnica especializada.":"Reserved for active drivers at year-end. Legal structure to be defined with specialized technical assistance.","Ejemplo con Cifras · Simulador":"Numbers Example · Simulator","Desglose por orden en vivo":"Live per-order breakdown","Comida":"Food","Envío (millas)":"Delivery (miles)","Propina":"Tip","Apuesta por volumen local y confianza, no extracción por orden.":"A bet on local volume and trust, not extraction per order.","Etapa 04 / 06 — Lo que ya Avanzó":"Stage 04 / 06 — What's Already Built","Tres aplicaciones que se hablan entre sí.":"Three apps that talk to each other.","1. App Cliente":"1. Customer App","2. App Restaurante":"2. Restaurant App","3. App Driver":"3. Driver App","Canal de Recogida":"Pickup Channel","● Operando":"● Operating","Lo que falta antes del lanzamiento (dicho honesto):":"What's still missing before launch (honestly):","✓ Prueba de principio a fin · 12 de diciembre de 2026":"✓ End-to-end test · December 12, 2026","Primera orden completa: MAR-1":"First complete order: MAR-1","El cofundador y CEO hizo los tres roles y manejó físicamente ambas rutas en Gaithersburg:":"The co-founder and CEO played all three roles and physically ran both routes in Gaithersburg:","alertó y aceptó con tiempo de preparación.":"alerted and accepted with a prep time.","recibió oferta con ganancia visible antes de aceptar.":"received an offer with visible earnings before accepting.","GPS Estricto:":"Strict GPS:","bloqueó confirmar llegada estando lejos en recogida y entrega.":"blocked confirming arrival while far from pickup and delivery.","Evidencia:":"Evidence:","recogida verificada con foto y entrega en mano.":"pickup verified by photo and hand-delivered.","Canal Recogida ($2.00/mi sin comisión)":"Pickup Channel ($2.00/mi, no commission)","Cotización verificada ✓":"Quote verified ✓","Etapa 05 / 06 — El Piloto de 3 Meses":"Stage 05 / 06 — The 3-Month Pilot","Gaithersburg / Montgomery Village: probar en pequeño.":"Gaithersburg / Montgomery Village: test small.","Diseño del Piloto (3 Meses)":"Pilot Design (3 Months)","1 Barrio · Medible":"1 Neighborhood · Measurable","Restaurantes":"Restaurants","2 por tipo de comida":"2 per cuisine type","Drivers inscritos":"Drivers signed up","Activos por franja":"Active per time slot","Registro libre":"Open registration","Inscripción natural":"Organic sign-up","Qué se evalúa:":"What is evaluated:","órdenes completadas, ganancia real por milla del driver después de gasolina, ingreso de la plataforma por orden, tiempos de entrega y si clientes y restaurantes repiten.":"completed orders, real driver earnings per mile after gas, platform revenue per order, delivery times, and whether customers and restaurants come back.","Escala controlada:":"Controlled scale:","sin límite de restaurantes ni drivers inscritos (corre natural); al empezar a invitar clientes se apunta a 6 locales en la misma zona y ~15 drivers inscritos (menos activos por franja para que cada driver vea movimiento real).":"no cap on restaurants or drivers signing up (it runs organically); when inviting customers begins, the target is 6 local restaurants in the same area and ~15 drivers signed up (fewer active per time slot so each driver sees real volume).","Hipótesis: terminado el mes 3, la plataforma paga su equipo con su propio ingreso por órdenes.":"Hypothesis: by the end of month 3, the platform pays its team with its own order revenue.","5 Líneas Presupuestarias a Cotizar":"5 Budget Lines to Quote","Apoyo técnico y financiero por 3 meses":"Technical and financial support for 3 months","1) Campaña publicitaria local":"1) Local advertising campaign","y":"and","2) Equipo técnico y de operación durante los 3 meses":"2) Technical and operations team for 3 months",". El monto no se inventa: se cierra con cotizaciones de estas 5 líneas:":". The amount is not invented: it is finalized with quotes for these 5 lines:","1. Campaña publicitaria":"1. Advertising campaign","Diseño, materiales, pauta local y evaluación":"Design, materials, local media buying, and evaluation","2. Equipo técnico":"2. Technical team","Desarrollo y mantenimiento de las 3 apps":"Development and maintenance of the 3 apps","3. Operación y administración":"3. Operations and administration","Soporte en horario y reclutamiento local":"Scheduled support and local recruiting","4. Estructura LLC y cumplimiento":"4. LLC structure and compliance","LLC Maryland, cláusula fondo 50%, seguros, libros":"Maryland LLC, 50% fund clause, insurance, bookkeeping","5. Infraestructura y oficina":"5. Infrastructure and office","Servidor, publicación en tiendas y oficina":"Server, app store publishing, and office","Zona: Gaithersburg / Montgomery Village":"Area: Gaithersburg / Montgomery Village","Ver Equipo y Apoyo →":"See Team & Support →","Etapa 06 / 06 — Equipo, Historia & Apoyo Buscado":"Stage 06 / 06 — Team, Story & Support Sought","Equipo con arraigo local y próximos pasos.":"A team rooted in the community and next steps.","Abrir Anexo Técnico: Marco Lógico y Glosario":"Open Technical Annex: Logical Framework & Glossary","Historia del Cofundador y Equipo":"Co-founder's Story & Team","Del asiento del conductor al diseño de EFL":"From the driver's seat to EFL's design","Cofundador y CEO · Gaithersburg, MD":"Co-founder & CEO · Gaithersburg, MD","Inmigrante salvadoreño en Gaithersburg. Experiencia en diseño de proyectos en El Salvador y experiencia directa como driver de delivery y trabajador local en Maryland. Conoce el problema desde adentro del carro, no desde una oficina.":"Salvadoran immigrant in Gaithersburg. Experience in project design in El Salvador and direct experience as a delivery driver and local worker in Maryland. He knows the problem from inside the car, not from an office.","Desarrollo y Diseño":"Development & Design","Desarrolla y diseña las tres aplicaciones y ya entregó la cadena completa funcionando.":"Develops and designs the three apps and has already delivered the full working chain.","Publicidad":"Advertising","Encargado de la publicidad y difusión local: campaña, materiales y presencia de EFL en la comunidad.":"In charge of advertising and local outreach: campaign, materials, and EFL's presence in the community.","Administración":"Administration","En definición":"Being defined","Rol de administración y relaciones con restaurantes y trabajadores de la zona, aún en definición.":"Administration role and relationships with local restaurants and workers, still being defined.","No buscamos vender una idea: buscamos acompañamiento para convertir una prueba que ya funcionó en un piloto medible.":"We are not looking to sell an idea: we seek support to turn a test that already worked into a measurable pilot.","01 · Primer Paso":"01 · First Step","Consulta Exploratoria con Organizaciones de Apoyo":"Exploratory Conversation with Support Organizations","Conversación inicial sin compromiso con":"Initial no-commitment conversation with","(Silver Spring) y":"(Silver Spring) and","(Baltimore) para validar encaje territorial en el condado de Montgomery.":"(Baltimore) to validate territorial fit in Montgomery County.","02 · Rigor Legal y Financiero":"02 · Legal and Financial Rigor","Asistencia Técnica Legal / Cooperativa y Financiera":"Legal / Cooperative and Financial Technical Assistance","Definir la estructura legal/cooperativa en Maryland (LLC + cláusula del fondo del 50%), proyecciones financieras y diseño formal del piloto sin improvisar.":"Define the legal/cooperative structure in Maryland (LLC + 50% fund clause), financial projections, and a formal pilot design — no improvisation.","03 · Impulso del Piloto":"03 · Pilot Boost","Ruta a Capital Semilla Paciente (BRED, LEDC)":"Path to Patient Seed Capital (BRED, LEDC)","Capital paciente adaptado al ritmo real del proyecto para financiar campaña y operación durante los 3 meses hasta sostenerse con sus propias órdenes.":"Patient capital adapted to the project's real pace to fund the campaign and operations for 3 months until it can sustain itself on its own orders.","Explorar Matriz de Marco Lógico, Árboles y Glosario →":"Explore the Logical Framework Matrix, Trees & Glossary →","Anterior":"Previous","Siguiente Etapa":"Next Stage","Siguiente":"Next","Anexo Técnico · Eat for less (EFL) · Gaithersburg, MD":"Technical Annex · Eat for less (EFL) · Gaithersburg, MD","Marco Lógico, Árboles y Glosario":"Logical Framework, Trees & Glossary","Matriz de Marco Lógico":"Logical Framework Matrix","Árboles de Problemas y Objetivos":"Problem & Objective Trees","Glosario en Palabras Simples":"Glossary in Plain Words","Nivel":"Level","Resumen Narrativo":"Narrative Summary","Indicadores Verificables":"Verifiable Indicators","Medios de Verificación":"Means of Verification","Supuestos":"Assumptions","Fin":"Goal","Contribuir a que el ingreso del delivery permanezca en la economía local de Gaithersburg / Montgomery Village.":"Help delivery revenue stay in the local economy of Gaithersburg / Montgomery Village.","% del valor de cada orden que queda en restaurante y driver local; ingreso retenido en la comunidad durante el piloto.":"% of each order's value that stays with local restaurants and drivers; revenue retained in the community during the pilot.","Registros de la plataforma: reparto por orden.":"Platform records: per-order split.","La comunidad valora y usa una alternativa local.":"The community values and uses a local alternative.","Propósito":"Purpose","Probar en un piloto de 3 meses que una plataforma local con reparto justo puede operar y sostenerse con su ingreso por órdenes.":"Prove in a 3-month pilot that a local platform with a fair split can operate and sustain itself on its order revenue.","Órdenes completadas; ingreso de la plataforma por orden; cobertura de costos fijos al mes 3; repetición de clientes y restaurantes.":"Completed orders; platform revenue per order; fixed costs covered by month 3; repeat customers and restaurants.","Reportes de la plataforma, contabilidad separada, encuestas breves.":"Platform reports, separate accounting, short surveys.","Restaurantes y drivers se inscriben; hay demanda local suficiente.":"Restaurants and drivers sign up; enough local demand exists.","Componente 1:":"Component 1:","Plataforma operando":"Platform operating","Tres aplicaciones (cliente, restaurante, driver) funcionando con reparto visible y canal de recogida.":"Three apps (customer, restaurant, driver) running with a visible split and a pickup channel.","Órdenes de principio a fin sin fallas críticas; tiempo de entrega; ganancia real por milla del driver.":"End-to-end orders without critical failures; delivery time; real driver earnings per mile.","Registros de órdenes, GPS, fotos de recogida.":"Order records, GPS, pickup photos.","Kevin mantiene desarrollo y diseño; tiendas de aplicaciones aprueban publicación.":"Kevin maintains development and design; app stores approve publishing.","Componente 2:":"Component 2:","Red local activa":"Active local network","Restaurantes y drivers de la zona inscritos y activos por franja.":"Local restaurants and drivers signed up and active by time slot.","6 restaurantes (dos por tipo de comida) y unos 15 drivers inscritos al invitar clientes; drivers activos por franja con movimiento real.":"6 restaurants (two per cuisine type) and about 15 drivers signed up when inviting customers; active drivers per time slot with real volume.","Registros de inscripción y actividad.":"Sign-up and activity records.","La oferta local acepta la comisión del 10% sobre la comida.":"Local restaurants accept the 10% commission on food.","Componente 3:":"Component 3:","Campaña publicitaria":"Advertising campaign","Campaña local diseñada, ejecutada y evaluada para dar a conocer EFL.":"Local campaign designed, executed, and evaluated to make EFL known.","Alcance local, clientes nuevos, costo por cliente adquirido, restaurantes y drivers reclutados por la campaña.":"Local reach, new customers, cost per acquired customer, restaurants and drivers recruited by the campaign.","Reporte de campaña y evaluación.":"Campaign report and evaluation.","La pauta local llega a la población meta de la zona.":"Local media reaches the target population in the area.","Componente 4:":"Component 4:","Estructura y fondo":"Structure and fund","LLC creada, contabilidad separada y cláusula del fondo del 50% revisada legalmente.":"LLC formed, separate accounting, and legally reviewed 50% fund clause.","LLC registrada; libros separados; cláusula escrita y revisada.":"LLC registered; separate books; clause written and reviewed.","Documentos legales y contables.":"Legal and accounting documents.","Asistencia técnica legal disponible; estructura viable en Maryland.":"Legal technical assistance available; structure viable in Maryland.","Actividades":"Activities","1) Crear LLC y estructura legal. 2) Publicar aplicaciones y servidor. 3) Reclutar restaurantes y drivers. 4) Diseñar, ejecutar y evaluar campaña. 5) Operar el piloto 3 meses con equipo técnico y de operación. 6) Medir y evaluar resultados al cierre.":"1) Form LLC and legal structure. 2) Publish apps and server. 3) Recruit restaurants and drivers. 4) Design, run, and evaluate the campaign. 5) Operate the pilot for 3 months with a technical and operations team. 6) Measure and evaluate results at closing.","Cronograma cumplido; presupuesto ejecutado por línea: campaña, equipo técnico, operación/administración, estructura/cumplimiento, infraestructura/oficina.":"Schedule met; budget executed by line: campaign, technical team, operations/administration, structure/compliance, infrastructure/office.","Cronograma, facturas, reportes mensuales.":"Schedule, invoices, monthly reports.","Apoyo técnico y financiero aprobado; equipo contratado a tiempo.":"Technical and financial support approved; team hired on time.","Hipótesis central del piloto:":"Central pilot hypothesis:","Con apoyo para campaña y equipo durante 3 meses, EFL alcanza un volumen de órdenes cuyo ingreso cubre sus costos fijos, y la plataforma puede pagar su equipo sin apoyo externo después del piloto. Si no se cumple, el piloto lo demuestra con números y se aprende barato.":"With support for the campaign and team for 3 months, EFL reaches an order volume whose revenue covers its fixed costs, and the platform can pay its team without external support after the pilot. If not met, the pilot proves it with numbers and the lesson is cheap.","Diagnóstico · Árbol de Problemas":"Diagnosis · Problem Tree","Problema Central":"Core Problem","Las plataformas grandes de delivery drenan la economía local de Gaithersburg / Montgomery Village: cada orden mueve dinero fuera de la comunidad que cocinó, manejó y pagó.":"Big delivery platforms drain the local economy of Gaithersburg / Montgomery Village: every order moves money out of the community that cooked, drove, and paid.","Causas Directas":"Direct Causes","Comisiones altas al restaurante, calculadas sobre el total de la orden.":"High restaurant commissions calculated on the order total.","Reparto opaco: el driver no sabe cuánto le queda por milla tras gasolina y desgaste; el cliente paga cargos que no entiende.":"Opaque split: the driver doesn't know what's left per mile after gas and wear; the customer pays fees they don't understand.","La plataforma retiene la ganancia; drivers y restaurantes no participan del resultado.":"The platform keeps the profit; drivers and restaurants don't share in the result.","Efectos":"Effects","Restaurantes locales con márgenes apretados.":"Local restaurants with squeezed margins.","Drivers con ingreso inestable y sin claridad.":"Drivers with unstable income and no clarity.","Dinero que sale de la comunidad en cada orden.":"Money leaving the community on every order.","Estrategia · Árbol de Objetivos":"Strategy · Objective Tree","Objetivo Central":"Core Objective","El dinero del delivery se queda en casa, en drivers y restaurantes locales, con un reparto simple, visible y justo.":"Delivery money stays at home, with local drivers and restaurants, through a simple, visible, and fair split.","Medios de Acción":"Means of Action","Comisión baja y clara: 10% solo sobre la comida.":"Low, clear commission: 10% on food only.","Milla transparente: $2.00/milla ($1.80 driver y $0.20 plataforma); propina 100% del driver.":"Transparent mileage: $2.00/mile ($1.80 driver and $0.20 platform); 100% of the tip to the driver.","Un driver, una orden a la vez.":"One driver, one order at a time.","Fondo del 50% de la utilidad neta para drivers activos.":"50% of net profit fund for active drivers.","Piloto local medible de 3 meses con campaña y equipo de operación.":"Measurable 3-month local pilot with campaign and operations team.","Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.":"Baltimore nonprofit that helps create worker cooperatives with advising and patient financing.","Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.":"Center that advises small businesses in Spanish, with an office in Silver Spring. First counseling and a business plan; then connections to loans.","Financiamiento / capital paciente":"Financing / patient capital","Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.":"Money that doesn't demand a quick return; it agrees to wait years with low or flexible interest so the cooperative survives and benefits the community.","Capital semilla":"Seed capital","El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.":"The initial money to start something that doesn't yet sustain itself: it covers pilot costs while orders don't yet pay fixed expenses.","Asistencia técnica":"Technical assistance","Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.":"Expert help (not money): legal or financial advice to define the Maryland structure and draft the 50% fund clause without improvising.","Cooperativa de trabajadores":"Worker cooperative","Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.":"A company where workers own it together and share in profits and decisions, instead of one owner keeping everything.","Utilidad neta":"Net profit","Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.":"What's left of earnings after paying all expenses. If EFL brings in $2,800 and spends $2,000, net profit is $800 and 50% ($400) goes to the drivers' fund.","Piloto":"Pilot","Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.":"A small test with an end date, before growing. It measures with real numbers whether the idea works, spending little.","Consulta exploratoria":"Exploratory conversation","Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.":"First no-commitment conversation to ask whether the organization serves our area, supports projects like this, and what it would need to see."};
+    const EN_BLOCKS = {"slide1p1":"<strong>Eat for less</strong> was not born in a boardroom, but in the streets of <strong>Gaithersburg / Montgomery Village</strong>. Martin Segovia — a Salvadoran immigrant with previous experience in project design in El Salvador — experienced firsthand the reality of local work and of driving as a delivery driver in Maryland.","slide1p2":"From the driver's seat he observed the same cycle day after day: the big platforms extract the value of every order outside the neighborhood; <strong>drivers lose first</strong> with no clarity on how much is left after gas and wear, <strong>local restaurants lose</strong> with commissions on the total and <strong>customers lose</strong> with opaque fees.","slide1dark":"Instead of competing as just another discount app, EFL redesigned the economic architecture from the ground up: a low <strong>10% commission on food only</strong>, <strong>$1.80/mile + 100% tip</strong> for the driver, and a <strong>50% cooperative fund</strong> of net profit.","slide2intro":"<strong>The idea in one sentence:</strong> Eat for less is a local delivery platform designed so that <strong>the money stays at home</strong>: with the drivers and restaurants of the community, not in a distant corporation. It does not seek to compete head-on with the big platforms; it seeks to prove — at small scale, in a single neighborhood of Gaithersburg / Montgomery Village — that a platform can charge little, say it clearly on screen, and share part of its profit with the people who do the work.","slide4honest":"This is an internal test, not a commercial launch. Adjustments are in progress: <strong>improving the restaurant interface</strong>, adding <strong>extras options on dishes</strong> and <strong>verifying that the delivery split is deducted exactly</strong> as designed for every order.","slide5dest":"Clear destination: <strong>1) Local advertising campaign</strong> and <strong>2) Technical and operations team for the 3 months</strong>. The amount is not invented: it is finalized with quotes for these 5 lines:"};
+    const EN_ATTRS = {"Navegación de etapas":"Stage navigation","Eat for less — Ir a la portada":"Eat for less — Go to cover","Haz clic para editar el titular directamente":"Click to edit the headline directly","Haz clic para editar el subtítulo directamente":"Click to edit the subtitle directly","Logotipo oficial Eat for less":"Official Eat for less logo","Martin Segovia — Cofundador y CEO de Eat for less":"Martin Segovia — Co-founder & CEO of Eat for less","Restablecer ejemplo base":"Reset to base example","Precio de la comida":"Food price","Distancia de envío en millas":"Delivery distance in miles","Propina para el driver":"Tip for the driver","Etapa anterior":"Previous stage","00 Portada":"00 Cover","01 La Historia":"01 The Story","02 El Problema":"02 The Problem","03 Cómo Reparte":"03 How It Splits","04 Lo que Avanzó":"04 What's Built","05 El Piloto":"05 The Pilot","06 Equipo":"06 Team","Cerrar":"Close"};
 
-    let activeSlide = 0;
+    /* ===================================================================== */
+    /* DATOS BILINGÜES (ES / EN)                                             */
+    /* ===================================================================== */
+    const TOTAL_SLIDES = 7;
 
-    function scrollActiveToTop() {
-      const area = document.querySelector('#slide-' + activeSlide + ' .slide-scroll-area');
-      if (area) area.scrollTop = 0;
-    }
+    const SLIDE_TITLES = {
+      es: [
+        '00 / 06 · Portada · La Idea',
+        '01 / 06 · La Historia',
+        '02 / 06 · El Problema',
+        '03 / 06 · Cómo Reparte EFL',
+        '04 / 06 · Lo que Avanzó',
+        '05 / 06 · El Piloto de 3 Meses',
+        '06 / 06 · Equipo y Apoyo'
+      ],
+      en: [
+        '00 / 06 · Cover · The Idea',
+        '01 / 06 · The Story',
+        '02 / 06 · The Problem',
+        '03 / 06 · How EFL Splits It',
+        "04 / 06 · What's Built",
+        '05 / 06 · The 3-Month Pilot',
+        '06 / 06 · Team & Support'
+      ]
+    };
 
-    function goToSlide(targetIndex) {
-      if (targetIndex < 0 || targetIndex >= slideTitles.length) return;
-      closeNavMenu();
-      if (targetIndex === activeSlide) {
-        scrollActiveToTop();
-        return;
-      }
-      activeSlide = targetIndex;
-
-      for (let i = 0; i < slideTitles.length; i++) {
-        const el = document.getElementById('slide-' + i);
-        if (!el) continue;
-        if (i < activeSlide) {
-          el.setAttribute('data-state', 'prev');
-        } else if (i === activeSlide) {
-          el.setAttribute('data-state', 'active');
-        } else {
-          el.setAttribute('data-state', 'next');
-        }
-      }
-
-      document.querySelectorAll('.nav-link-center').forEach(function(btn) {
-        const idx = Number(btn.getAttribute('data-nav'));
-        if (idx === activeSlide) {
-          btn.classList.remove('text-neutral-600', 'font-medium');
-          btn.classList.add('text-ink', 'font-bold', 'bg-surface');
-        } else {
-          btn.classList.remove('text-ink', 'font-bold', 'bg-surface');
-          btn.classList.add('text-neutral-600', 'font-medium');
-        }
-      });
-
-      document.querySelectorAll('.mobile-nav-item').forEach(function(btn) {
-        const idx = Number(btn.getAttribute('data-mobile-nav'));
-        btn.classList.toggle('is-active', idx === activeSlide);
-      });
-
-      document.getElementById('slide-caption').textContent = slideTitles[activeSlide];
-
-      document.querySelectorAll('.slide-dot').forEach(function(dot) {
-        const idx = Number(dot.getAttribute('data-dot'));
-        if (idx <= activeSlide) {
-          dot.classList.remove('bg-neutral-200');
-          dot.classList.add('bg-brandDark');
-        } else {
-          dot.classList.remove('bg-brandDark');
-          dot.classList.add('bg-neutral-200');
-        }
-      });
-
-      const prevBtn = document.getElementById('btn-prev');
-      const nextText = document.getElementById('btn-next-text');
-      const nextTextMobile = document.getElementById('btn-next-text-mobile');
-      const isLast = activeSlide === slideTitles.length - 1;
-      prevBtn.disabled = activeSlide === 0;
-      nextText.textContent = isLast ? 'Marco Lógico' : 'Siguiente Etapa';
-      if (nextTextMobile) nextTextMobile.textContent = isLast ? 'Anexo' : 'Siguiente';
-
-      scrollActiveToTop();
-    }
-
-    function stepSlide(delta) {
-      const next = activeSlide + delta;
-      if (next >= 0 && next < slideTitles.length) {
-        goToSlide(next);
-      } else if (next >= slideTitles.length) {
-        openAnnexModal('marco');
-      }
-    }
-
-    /* ---------- Menú de etapas en móvil / tablet ---------- */
-    function toggleNavMenu(event) {
-      if (event) event.stopPropagation();
-      const menu = document.getElementById('nav-menu');
-      const btn = document.getElementById('nav-menu-btn');
-      if (!menu || !btn) return;
-      const isHidden = menu.classList.contains('hidden');
-      if (isHidden) {
-        menu.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        closeNavMenu();
-      }
-    }
-
-    function closeNavMenu() {
-      const menu = document.getElementById('nav-menu');
-      const btn = document.getElementById('nav-menu-btn');
-      if (menu) menu.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-
-    document.addEventListener('click', function(e) {
-      const menu = document.getElementById('nav-menu');
-      if (!menu || menu.classList.contains('hidden')) return;
-      if (e.target.closest && (e.target.closest('#nav-menu') || e.target.closest('#nav-menu-btn'))) return;
-      closeNavMenu();
-    });
-
-    window.addEventListener('resize', function() {
-      if (window.innerWidth >= 1024) closeNavMenu();
-    });
-
-    window.addEventListener('keydown', function(e) {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
-      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
-      if (modalOpen) {
-        if (e.key === 'Escape') closeAnnexModal();
-        return;
-      }
-      if (e.key === 'Escape') {
-        closeNavMenu();
-        return;
-      }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-        e.preventDefault();
-        stepSlide(1);
-      }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        stepSlide(-1);
-      }
-    });
-
-    let wheelTimeout = null;
-    window.addEventListener('wheel', function(e) {
-      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
-      if (modalOpen) return;
-
-      const scrollArea = e.target.closest('.slide-scroll-area');
-      if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 4) {
-        const atTop = scrollArea.scrollTop <= 0;
-        const atBottom = scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 2;
-        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
-      }
-
-      if (wheelTimeout) return;
-      if (Math.abs(e.deltaY) > 25) {
-        wheelTimeout = setTimeout(function() { wheelTimeout = null; }, 650);
-        if (e.deltaY > 0) stepSlide(1);
-        else stepSlide(-1);
-      }
-    }, { passive: true });
-
-    /* ---------- Gesto táctil: deslizar para cambiar de etapa ---------- */
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchIgnore = false;
-
-    window.addEventListener('touchstart', function(e) {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-      const t = e.target;
-      touchIgnore = !!(t.closest && t.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal'));
-    }, { passive: true });
-
-    window.addEventListener('touchend', function(e) {
-      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
-      if (modalOpen || touchIgnore) return;
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) stepSlide(1);
-        else stepSlide(-1);
-      }
-    }, { passive: true });
-
-    /* ---------- Simulador de reparto ---------- */
-    function calculateSplit() {
-      const food = parseFloat(document.getElementById('sim-food').value);
-      const miles = parseFloat(document.getElementById('sim-miles').value);
-      const tip = parseFloat(document.getElementById('sim-tip').value);
-
-      const restShare = food * 0.90;
-      const eflFoodShare = food * 0.10;
-      const deliveryTotal = miles * 2.00;
-      const driverMilesShare = miles * 1.80;
-      const eflMilesShare = miles * 0.20;
-
-      const driverTotal = driverMilesShare + tip;
-      const eflTotal = eflFoodShare + eflMilesShare;
-      const clientTotal = food + deliveryTotal + tip;
-
-      document.getElementById('sim-food-label').textContent = '$' + food.toFixed(2);
-      document.getElementById('sim-miles-label').textContent = miles.toFixed(1) + ' millas';
-      document.getElementById('sim-tip-label').textContent = '$' + tip.toFixed(2);
-
-      document.getElementById('res-rest').textContent = '$' + restShare.toFixed(2);
-      document.getElementById('res-rest-sub').textContent = 'De la comida (-$' + eflFoodShare.toFixed(2) + ')';
-
-      document.getElementById('res-driver').textContent = '$' + driverTotal.toFixed(2);
-      document.getElementById('res-driver-sub').textContent = '$' + driverMilesShare.toFixed(2) + ' envío + $' + tip.toFixed(2);
-
-      document.getElementById('res-efl').textContent = '$' + eflTotal.toFixed(2);
-      document.getElementById('res-efl-sub').textContent = '$' + eflFoodShare.toFixed(2) + ' + $' + eflMilesShare.toFixed(2) + ' envío';
-
-      document.getElementById('res-total-badge').textContent = 'Total cliente: $' + clientTotal.toFixed(2);
-    }
-
-    function resetOrderSim() {
-      document.getElementById('sim-food').value = 20;
-      document.getElementById('sim-miles').value = 4;
-      document.getElementById('sim-tip').value = 3;
-      calculateSplit();
-    }
-
-    /* ---------- Selector de aplicaciones (etapa 04) ---------- */
-    const appDetails = {
+    const APPS_ES = {
       cliente: {
         tag: 'Aplicación 01 · Cliente Local',
         title: 'App Cliente: Pide, ve el reparto del pago, paga y sigue su orden.',
@@ -1874,17 +1808,480 @@
       }
     };
 
+    const APPS_EN = {
+      cliente: {
+        tag: 'Application 01 · Local Customer',
+        title: 'Customer App: Order, see the payment split, pay, and track your order.',
+        desc: 'Customers order local food, see on screen the transparent split between restaurant and driver before paying, and track their order in real time until delivery.',
+        steps: [
+          { k: 'STEP 1', t: 'Choose your order', d: 'Direct local menu' },
+          { k: 'STEP 2', t: 'See the clear split', d: '$2.00/mi + 100% tip' },
+          { k: 'STEP 3', t: 'Track your delivery', d: 'Hand-to-hand confirmation' }
+        ]
+      },
+      partner: {
+        tag: 'Application 02 · Restaurant (Partner)',
+        title: 'Restaurant App: Get the alert, accept, prepare, and hand off to the driver.',
+        desc: 'The restaurant gets the order alert, accepts by setting the preparation time, and hands off to the assigned driver, paying only 10% on food.',
+        steps: [
+          { k: 'STEP 1', t: 'Get the alert', d: 'Clear dish details' },
+          { k: 'STEP 2', t: 'Accept and prepare', d: 'Estimated kitchen time' },
+          { k: 'STEP 3', t: 'Hand off to the driver', d: '90% of food secured' }
+        ]
+      },
+      driver: {
+        tag: 'Application 03 · Delivery Driver',
+        title: 'Driver App: Clear offer, GPS + photo verification, and recorded earnings.',
+        desc: 'Receive one-order-at-a-time offers with visible earnings. GPS blocks confirming arrival while far away, verifies pickup with a photo, and records earnings.',
+        steps: [
+          { k: 'STEP 1', t: 'Visible earnings', d: '$1.80/mi + 100% tip' },
+          { k: 'STEP 2', t: 'GPS lock + Photo', d: 'Blocked if too far' },
+          { k: 'STEP 3', t: 'Recorded earnings', d: 'Adds to the 50% annual fund' }
+        ]
+      },
+      recogida: {
+        tag: 'Pickup Channel · Transport Only',
+        title: 'Pickup Channel: $2.00/mile with no commission on food.',
+        desc: 'When the customer has already ordered and paid the restaurant directly, EFL only picks up and delivers at $2.00 per mile ($1.80 driver / $0.20 EFL). Quote already verified in the app.',
+        steps: [
+          { k: 'DIRECT SALE', t: 'Customer paid the restaurant', d: '0% commission on sale' },
+          { k: 'FLAT RATE', t: '$2.00 per mile', d: '$1.80 driver / $0.20 EFL' },
+          { k: 'VALIDATION', t: 'Quote verified', d: 'Running in the app' }
+        ]
+      }
+    };
+
+    const UI = {
+      es: {
+        docTitle: 'Eat for less (EFL) — Pitch & Portafolio Cooperativo',
+        titles: SLIDE_TITLES.es,
+        apps: APPS_ES,
+        prevLabel: 'Etapa anterior',
+        nextLong: 'Siguiente Etapa',
+        nextLongLast: 'Marco Lógico',
+        nextShort: 'Siguiente',
+        nextShortLast: 'Anexo',
+        themeToDark: 'Activar modo oscuro',
+        themeToLight: 'Activar modo claro',
+        milesSuffix: ' millas',
+        restSub: function(v) { return 'De la comida (-$' + v + ')'; },
+        driverSub: function(m, tip) { return '$' + m + ' envío + $' + tip; },
+        eflSub: function(f, m) { return '$' + f + ' + $' + m + ' envío'; },
+        totalPrefix: 'Total cliente: $'
+      },
+      en: {
+        docTitle: 'Eat for less (EFL) — Pitch & Cooperative Portfolio',
+        titles: SLIDE_TITLES.en,
+        apps: APPS_EN,
+        prevLabel: 'Previous stage',
+        nextLong: 'Next Stage',
+        nextLongLast: 'Logical Framework',
+        nextShort: 'Next',
+        nextShortLast: 'Annex',
+        themeToDark: 'Switch to dark mode',
+        themeToLight: 'Switch to light mode',
+        milesSuffix: ' miles',
+        restSub: function(v) { return 'From food (-$' + v + ')'; },
+        driverSub: function(m, tip) { return '$' + m + ' delivery + $' + tip; },
+        eflSub: function(f, m) { return '$' + f + ' + $' + m + ' delivery'; },
+        totalPrefix: 'Customer total: $'
+      }
+    };
+
+    /* ===================================================================== */
+    /* ESTADO                                                               */
+    /* ===================================================================== */
+    let activeSlide = 0;
+    let currentLang = 'es';
+    let currentTheme = 'light';
+    let currentAppKey = 'cliente';
+
+    const I18N_ORIGINALS = {
+      nodes: [],
+      attrs: [],
+      blocks: []
+    };
+
+    function t() {
+      return UI[currentLang] || UI.es;
+    }
+
+    /* ===================================================================== */
+    /* IDIOMA (ES / EN)                                                     */
+    /* ===================================================================== */
+    function captureI18nOriginals() {
+      const skipTags = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          if (skipTags[p.tagName]) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest('svg')) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest('[data-no-i18n]')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        const raw = n.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        I18N_ORIGINALS.nodes.push({ node: n, raw: raw, normalized: trimmed.replace(/\s+/g, ' ') });
+      }
+      document.querySelectorAll('[alt], [title], [aria-label], [placeholder]').forEach(function(el) {
+        if (el.closest && (el.closest('svg') || el.closest('[data-no-i18n]'))) return;
+        ['alt', 'title', 'aria-label', 'placeholder'].forEach(function(attr) {
+          const v = el.getAttribute(attr);
+          if (v) I18N_ORIGINALS.attrs.push({ el: el, attr: attr, es: v });
+        });
+      });
+      document.querySelectorAll('[data-i18n-block]').forEach(function(el) {
+        I18N_ORIGINALS.blocks.push({ el: el, key: el.getAttribute('data-i18n-block'), esHTML: el.innerHTML });
+      });
+    }
+
+    function applyLanguage(lang) {
+      const l = (lang === 'en') ? 'en' : 'es';
+      currentLang = l;
+
+      I18N_ORIGINALS.nodes.forEach(function(rec) {
+        const node = rec.node;
+        if (!node || !node.parentNode) return;
+        if (l === 'es') {
+          if (node.nodeValue !== rec.raw) node.nodeValue = rec.raw;
+        } else {
+          const en = EN_MAP[rec.normalized];
+          if (en !== undefined) {
+            const lead = (rec.raw.match(/^\s*/) || [''])[0];
+            const trail = (rec.raw.match(/\s*$/) || [''])[0];
+            node.nodeValue = lead + en + trail;
+          }
+        }
+      });
+
+      I18N_ORIGINALS.blocks.forEach(function(b) {
+        if (l === 'en' && EN_BLOCKS[b.key]) b.el.innerHTML = EN_BLOCKS[b.key];
+        else b.el.innerHTML = b.esHTML;
+      });
+
+      I18N_ORIGINALS.attrs.forEach(function(a) {
+        if (l === 'en' && EN_ATTRS[a.es]) a.el.setAttribute(a.attr, EN_ATTRS[a.es]);
+        else a.el.setAttribute(a.attr, a.es);
+      });
+
+      document.documentElement.setAttribute('lang', l);
+      document.title = t().docTitle;
+
+      updateLangButtons();
+      refreshDynamicTexts();
+
+      try { localStorage.setItem('efl-lang', l); } catch (e) {}
+    }
+
+    function setLanguage(lang) {
+      const l = (lang === 'en') ? 'en' : 'es';
+      closeNavMenu();
+      if (l === currentLang) {
+        updateLangButtons();
+        return;
+      }
+      applyLanguage(l);
+    }
+
+    function updateLangButtons() {
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        const active = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function refreshDynamicTexts() {
+      const ui = t();
+      const cap = document.getElementById('slide-caption');
+      if (cap && ui.titles[activeSlide]) cap.textContent = ui.titles[activeSlide];
+      const prev = document.getElementById('btn-prev');
+      if (prev) prev.setAttribute('aria-label', ui.prevLabel);
+      updateNextLabels();
+      selectAppView(currentAppKey || 'cliente');
+      calculateSplit();
+      updateThemeToggle();
+    }
+
+    /* ===================================================================== */
+    /* TEMA (CLARO / OSCURO)                                                */
+    /* ===================================================================== */
+    function applyTheme(theme, dontSave) {
+      const dark = theme === 'dark';
+      currentTheme = dark ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0A0E0C' : '#90dd69');
+      updateThemeToggle();
+      if (!dontSave) {
+        try { localStorage.setItem('efl-theme', currentTheme); } catch (e) {}
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    function updateThemeToggle() {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const ui = t();
+      const label = currentTheme === 'dark' ? ui.themeToLight : ui.themeToDark;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+    }
+
+    /* ===================================================================== */
+    /* NAVEGACIÓN ENTRE ETAPAS                                              */
+    /* ===================================================================== */
+    function scrollActiveToTop() {
+      const area = document.querySelector('#slide-' + activeSlide + ' .slide-scroll-area');
+      if (area) area.scrollTop = 0;
+    }
+
+    function updateNextLabels() {
+      const ui = t();
+      const isLast = activeSlide === TOTAL_SLIDES - 1;
+      const nextText = document.getElementById('btn-next-text');
+      const nextMob = document.getElementById('btn-next-text-mobile');
+      if (nextText) nextText.textContent = isLast ? ui.nextLongLast : ui.nextLong;
+      if (nextMob) nextMob.textContent = isLast ? ui.nextShortLast : ui.nextShort;
+    }
+
+    function goToSlide(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= TOTAL_SLIDES) return;
+      closeNavMenu();
+      if (targetIndex === activeSlide) {
+        scrollActiveToTop();
+        return;
+      }
+      activeSlide = targetIndex;
+
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const el = document.getElementById('slide-' + i);
+        if (!el) continue;
+        if (i < activeSlide) {
+          el.setAttribute('data-state', 'prev');
+        } else if (i === activeSlide) {
+          el.setAttribute('data-state', 'active');
+        } else {
+          el.setAttribute('data-state', 'next');
+        }
+      }
+
+      document.querySelectorAll('.nav-link-center').forEach(function(btn) {
+        const idx = Number(btn.getAttribute('data-nav'));
+        if (idx === activeSlide) {
+          btn.classList.remove('text-neutral-600', 'font-medium');
+          btn.classList.add('text-ink', 'font-bold', 'bg-surface');
+        } else {
+          btn.classList.remove('text-ink', 'font-bold', 'bg-surface');
+          btn.classList.add('text-neutral-600', 'font-medium');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(function(btn) {
+        const idx = Number(btn.getAttribute('data-mobile-nav'));
+        btn.classList.toggle('is-active', idx === activeSlide);
+      });
+
+      const cap = document.getElementById('slide-caption');
+      if (cap) cap.textContent = t().titles[activeSlide];
+
+      document.querySelectorAll('.slide-dot').forEach(function(dot) {
+        const idx = Number(dot.getAttribute('data-dot'));
+        if (idx <= activeSlide) {
+          dot.classList.remove('bg-neutral-200');
+          dot.classList.add('bg-brandDark');
+        } else {
+          dot.classList.remove('bg-brandDark');
+          dot.classList.add('bg-neutral-200');
+        }
+      });
+
+      const prevBtn = document.getElementById('btn-prev');
+      if (prevBtn) prevBtn.disabled = activeSlide === 0;
+      updateNextLabels();
+
+      scrollActiveToTop();
+    }
+
+    function stepSlide(delta) {
+      const next = activeSlide + delta;
+      if (next >= 0 && next < TOTAL_SLIDES) {
+        goToSlide(next);
+      } else if (next >= TOTAL_SLIDES) {
+        openAnnexModal('marco');
+      }
+    }
+
+    /* ===================================================================== */
+    /* MENÚ DE ETAPAS EN MÓVIL / TABLET                                     */
+    /* ===================================================================== */
+    function toggleNavMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('nav-menu');
+      const btn = document.getElementById('nav-menu-btn');
+      if (!menu || !btn) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeNavMenu();
+      }
+    }
+
+    function closeNavMenu() {
+      const menu = document.getElementById('nav-menu');
+      const btn = document.getElementById('nav-menu-btn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('nav-menu');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (e.target.closest && (e.target.closest('#nav-menu') || e.target.closest('#nav-menu-btn'))) return;
+      closeNavMenu();
+    });
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 1024) closeNavMenu();
+    });
+
+    /* ===================================================================== */
+    /* TECLADO, RUEDA Y GESTO TÁCTIL                                        */
+    /* ===================================================================== */
+    window.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
+      if (modalOpen) {
+        if (e.key === 'Escape') closeAnnexModal();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeNavMenu();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        stepSlide(1);
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        stepSlide(-1);
+      }
+    });
+
+    let wheelTimeout = null;
+    window.addEventListener('wheel', function(e) {
+      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
+      if (modalOpen) return;
+
+      const scrollArea = e.target.closest('.slide-scroll-area');
+      if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 4) {
+        const atTop = scrollArea.scrollTop <= 0;
+        const atBottom = scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 2;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+      }
+
+      if (wheelTimeout) return;
+      if (Math.abs(e.deltaY) > 25) {
+        wheelTimeout = setTimeout(function() { wheelTimeout = null; }, 650);
+        if (e.deltaY > 0) stepSlide(1);
+        else stepSlide(-1);
+      }
+    }, { passive: true });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchIgnore = false;
+
+    window.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      const target = e.target;
+      touchIgnore = !!(target.closest && target.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal'));
+    }, { passive: true });
+
+    window.addEventListener('touchend', function(e) {
+      const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
+      if (modalOpen || touchIgnore) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) stepSlide(1);
+        else stepSlide(-1);
+      }
+    }, { passive: true });
+
+    /* ===================================================================== */
+    /* SIMULADOR DE REPARTO                                                 */
+    /* ===================================================================== */
+    function calculateSplit() {
+      const ui = t();
+      const food = parseFloat(document.getElementById('sim-food').value);
+      const miles = parseFloat(document.getElementById('sim-miles').value);
+      const tip = parseFloat(document.getElementById('sim-tip').value);
+
+      const restShare = food * 0.90;
+      const eflFoodShare = food * 0.10;
+      const deliveryTotal = miles * 2.00;
+      const driverMilesShare = miles * 1.80;
+      const eflMilesShare = miles * 0.20;
+
+      const driverTotal = driverMilesShare + tip;
+      const eflTotal = eflFoodShare + eflMilesShare;
+      const clientTotal = food + deliveryTotal + tip;
+
+      document.getElementById('sim-food-label').textContent = '$' + food.toFixed(2);
+      document.getElementById('sim-miles-label').textContent = miles.toFixed(1) + ui.milesSuffix;
+      document.getElementById('sim-tip-label').textContent = '$' + tip.toFixed(2);
+
+      document.getElementById('res-rest').textContent = '$' + restShare.toFixed(2);
+      document.getElementById('res-rest-sub').textContent = ui.restSub(eflFoodShare.toFixed(2));
+
+      document.getElementById('res-driver').textContent = '$' + driverTotal.toFixed(2);
+      document.getElementById('res-driver-sub').textContent = ui.driverSub(driverMilesShare.toFixed(2), tip.toFixed(2));
+
+      document.getElementById('res-efl').textContent = '$' + eflTotal.toFixed(2);
+      document.getElementById('res-efl-sub').textContent = ui.eflSub(eflFoodShare.toFixed(2), eflMilesShare.toFixed(2));
+
+      document.getElementById('res-total-badge').textContent = ui.totalPrefix + clientTotal.toFixed(2);
+    }
+
+    function resetOrderSim() {
+      document.getElementById('sim-food').value = 20;
+      document.getElementById('sim-miles').value = 4;
+      document.getElementById('sim-tip').value = 3;
+      calculateSplit();
+    }
+
+    /* ===================================================================== */
+    /* SELECTOR DE APLICACIONES (ETAPA 04)                                  */
+    /* ===================================================================== */
     function selectAppView(key) {
-      const info = appDetails[key];
+      const info = t().apps[key];
       if (!info) return;
+      currentAppKey = key;
 
       document.querySelectorAll('.app-tab-btn').forEach(function(btn) {
         btn.classList.remove('bg-black', 'text-white', 'font-bold');
         btn.classList.add('text-neutral-600', 'font-semibold');
       });
       const active = document.getElementById('app-btn-' + key);
-      active.classList.remove('text-neutral-600', 'font-semibold');
-      active.classList.add('bg-black', 'text-white', 'font-bold');
+      if (active) {
+        active.classList.remove('text-neutral-600', 'font-semibold');
+        active.classList.add('bg-black', 'text-white', 'font-bold');
+      }
 
       document.getElementById('app-view-tag').textContent = info.tag;
       document.getElementById('app-view-title').textContent = info.title;
@@ -1899,7 +2296,9 @@
       }).join('');
     }
 
-    /* ---------- Modal del anexo técnico ---------- */
+    /* ===================================================================== */
+    /* MODAL DEL ANEXO TÉCNICO                                              */
+    /* ===================================================================== */
     function openAnnexModal(tab) {
       const modal = document.getElementById('annex-modal');
       modal.classList.remove('hidden');
@@ -1914,14 +2313,14 @@
     }
 
     function switchAnnexTab(tab) {
-      ['marco', 'arboles', 'glosario'].forEach(function(t) {
-        const btn = document.getElementById('annex-tab-' + t);
-        const content = document.getElementById('annex-content-' + t);
-        if (t === tab) {
+      ['marco', 'arboles', 'glosario'].forEach(function(name) {
+        const btn = document.getElementById('annex-tab-' + name);
+        const content = document.getElementById('annex-content-' + name);
+        if (name === tab) {
           btn.classList.remove('text-neutral-600', 'font-semibold');
           btn.classList.add('bg-black', 'text-white', 'font-bold');
           content.classList.remove('hidden');
-          if (t === 'arboles' || t === 'glosario') content.classList.add('grid');
+          if (name === 'arboles' || name === 'glosario') content.classList.add('grid');
         } else {
           btn.classList.remove('bg-black', 'text-white', 'font-bold');
           btn.classList.add('text-neutral-600', 'font-semibold');
@@ -1931,7 +2330,30 @@
       });
     }
 
-    document.getElementById('btn-prev').disabled = true;
+    /* ===================================================================== */
+    /* INICIALIZACIÓN                                                       */
+    /* ===================================================================== */
+    function initPreferences() {
+      let savedLang = null;
+      let savedTheme = null;
+      try {
+        savedLang = localStorage.getItem('efl-lang');
+        savedTheme = localStorage.getItem('efl-theme');
+      } catch (e) {}
+
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+
+      captureI18nOriginals();
+      applyTheme(savedTheme, true);
+      applyLanguage(savedLang === 'en' ? 'en' : 'es');
+    }
+
+    const prevInit = document.getElementById('btn-prev');
+    if (prevInit) prevInit.disabled = true;
+    initPreferences();
+
   </script>
 </body>
 </html>
