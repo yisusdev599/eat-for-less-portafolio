@@ -462,7 +462,8 @@
     html.dark [class~="divide-neutral-200"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.09) !important; }
 
     /* --- Estados hover --- */
-    html.dark [class~="hover:bg-white"]:hover { background-color: #B9EBA0 !important; color: #0C150F !important; }
+    html.dark [class~="hover:bg-white"]:hover { background-color: #1E2D26 !important; }
+    html.dark [class~="bg-brandLight"][class~="hover:bg-white"]:hover { background-color: #A9E88A !important; color: #0C150F !important; }
     html.dark [class~="hover:bg-brandDark"]:hover { background-color: #1E8058 !important; color: #FFFFFF !important; }
     html.dark [class~="hover:bg-ink"]:hover { background-color: #26352E !important; }
     html.dark [class~="hover:bg-surface"]:hover { background-color: #1B2621 !important; }
@@ -502,6 +503,28 @@
     html.dark .theme-icon-moon { display: none; }
     html.dark input[type="range"]::-webkit-slider-runnable-track { background: #2C3B33; }
     html.dark input[type="range"]::-webkit-slider-thumb { background: #63C995; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+
+    /* ===================================================================== */
+    /* ANIMACIONES DE CAMBIO DE TEMA E IDIOMA (View Transitions)             */
+    /* ===================================================================== */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 2; }
+
+    @keyframes eflSwapIn {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+    html.efl-swap header nav,
+    html.efl-swap #deck-viewport,
+    html.efl-swap footer > div,
+    html.efl-swap #annex-modal > div {
+      animation: eflSwapIn 0.32s ease;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brandLight selection:text-ink">
@@ -1978,6 +2001,27 @@
       try { localStorage.setItem('efl-lang', l); } catch (e) {}
     }
 
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function canUseViewTransitions() {
+      return typeof document.startViewTransition === 'function' && !prefersReducedMotion();
+    }
+
+    let fallbackFadeTimer = null;
+    function triggerFallbackFade() {
+      const root = document.documentElement;
+      root.classList.remove('efl-swap');
+      void root.offsetWidth;
+      root.classList.add('efl-swap');
+      if (fallbackFadeTimer) clearTimeout(fallbackFadeTimer);
+      fallbackFadeTimer = setTimeout(function() {
+        root.classList.remove('efl-swap');
+        fallbackFadeTimer = null;
+      }, 360);
+    }
+
     function setLanguage(lang) {
       const l = (lang === 'en') ? 'en' : 'es';
       closeNavMenu();
@@ -1985,7 +2029,34 @@
         updateLangButtons();
         return;
       }
-      applyLanguage(l);
+      if (!canUseViewTransitions()) {
+        applyLanguage(l);
+        if (!prefersReducedMotion()) triggerFallbackFade();
+        return;
+      }
+      let applied = false;
+      const update = function() {
+        if (applied) return;
+        applied = true;
+        applyLanguage(l);
+      };
+      try {
+        const vt = document.startViewTransition(update);
+        vt.ready.then(function() {
+          document.documentElement.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+          document.documentElement.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 220, easing: 'ease', pseudoElement: '::view-transition-old(root)' }
+          );
+        }).catch(function() { update(); });
+        vt.finished.catch(function() { update(); });
+      } catch (e) {
+        update();
+        triggerFallbackFade();
+      }
     }
 
     function updateLangButtons() {
@@ -2025,7 +2096,36 @@
     }
 
     function toggleTheme() {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      const next = currentTheme === 'dark' ? 'light' : 'dark';
+      if (!canUseViewTransitions()) {
+        applyTheme(next);
+        if (!prefersReducedMotion()) triggerFallbackFade();
+        return;
+      }
+      let applied = false;
+      const update = function() {
+        if (applied) return;
+        applied = true;
+        applyTheme(next);
+      };
+      const btn = document.getElementById('theme-toggle');
+      const rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth - 40, top: 24, width: 36, height: 36 };
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+      try {
+        const vt = document.startViewTransition(update);
+        vt.ready.then(function() {
+          document.documentElement.animate(
+            { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: window.innerWidth < 640 ? 440 : 580, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(function() { update(); });
+        vt.finished.catch(function() { update(); });
+      } catch (e) {
+        update();
+        triggerFallbackFade();
+      }
     }
 
     function updateThemeToggle() {
