@@ -328,6 +328,61 @@
     @media (max-width: 380px) {
       .hero-photo-compact { width: clamp(172px, 54vw, 200px); }
     }
+
+    /* ---------- Rendimiento en móvil/tablet: transiciones 2D rápidas y sin filtros ---------- */
+    @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+      #deck-viewport { perspective: none; }
+
+      .slide {
+        will-change: auto;
+        filter: none !important;
+        transition:
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .slide[data-state="active"] {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        filter: none;
+      }
+      .slide[data-state="prev"] {
+        transform: translate3d(-14%, 0, 0);
+        opacity: 0;
+        filter: none;
+      }
+      .slide[data-state="next"] {
+        transform: translate3d(14%, 0, 0);
+        opacity: 0;
+        filter: none;
+      }
+
+      .slide .stagger {
+        transform: translateY(10px);
+        transition:
+          opacity 0.26s ease-out,
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .slide[data-state="active"] .stagger {
+        transform: translateY(0);
+      }
+      .slide[data-state="active"] .stagger-1 { transition-delay: 0.03s; }
+      .slide[data-state="active"] .stagger-2 { transition-delay: 0.06s; }
+      .slide[data-state="active"] .stagger-3 { transition-delay: 0.09s; }
+      .slide[data-state="active"] .stagger-4 { transition-delay: 0.12s; }
+
+      /* Evita el desenfoque de fondo (backdrop-filter) sobre contenido que se mueve */
+      header [class*="backdrop-blur"],
+      footer [class*="backdrop-blur"],
+      .slide [class*="backdrop-blur"] {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      header nav,
+      footer > div,
+      #slide-0 [class*="backdrop-blur"] {
+        background-color: rgba(255, 255, 255, 0.97) !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brandLight selection:text-ink">
