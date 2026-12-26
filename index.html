@@ -525,6 +525,31 @@
     html.efl-swap #annex-modal > div {
       animation: eflSwapIn 0.32s ease;
     }
+
+    /* ===================================================================== */
+    /* MODO PRESENTACIÓN (pantalla completa, sin controles del sitio)        */
+    /* ===================================================================== */
+    html.presenting header,
+    html.presenting footer {
+      display: none !important;
+    }
+    #present-hud { display: none; }
+    html.presenting #present-hud { display: flex; }
+    html.presenting .slide {
+      padding-top: 1.5rem;
+      padding-bottom: 4.25rem;
+    }
+    @media (max-width: 1023px) {
+      html.presenting .slide {
+        padding-top: 1.4rem;
+        padding-bottom: 4.25rem;
+      }
+    }
+    @media (max-width: 639px) {
+      html.presenting .slide {
+        padding: 1.1rem 0 4.1rem;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brandLight selection:text-ink">
@@ -593,6 +618,12 @@
         <button id="theme-toggle" type="button" onclick="toggleTheme()" data-no-i18n aria-label="Activar modo oscuro" title="Activar modo oscuro" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-neutral-200/80 bg-surface hover:bg-neutral-200 text-ink flex items-center justify-center transition-all shrink-0">
           <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="theme-icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <!-- Botón de modo presentación (pantalla completa) -->
+        <button id="present-btn" type="button" onclick="togglePresentation()" data-no-i18n aria-label="Modo presentación (P)" title="Modo presentación (P)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-neutral-200/80 bg-surface hover:bg-neutral-200 text-ink flex items-center justify-center transition-all shrink-0">
+          <svg id="present-icon-enter" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <svg id="present-icon-exit" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
         </button>
 
         <div class="relative lg:hidden">
@@ -1559,6 +1590,24 @@
   </footer>
 
   <!-- ===================================================================== -->
+  <!-- HUD FLOTANTE DEL MODO PRESENTACIÓN                                    -->
+  <!-- ===================================================================== -->
+  <div id="present-hud" data-no-i18n class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 items-center gap-0.5 sm:gap-1 bg-white/95 backdrop-blur-md border border-black/[0.08] shadow-pill rounded-full p-1 text-ink opacity-70 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 select-none">
+    <button id="present-prev" type="button" onclick="stepSlide(-1)" aria-label="Etapa anterior" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:bg-neutral-200 flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span id="present-counter" class="min-w-[52px] text-center text-[11px] font-bold tabular-nums">00 / 06</span>
+    <button id="present-next" type="button" onclick="stepSlide(1)" aria-label="Siguiente etapa" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black hover:bg-brandDark text-white flex items-center justify-center transition-all">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <span class="w-px h-4 bg-neutral-200 mx-0.5" aria-hidden="true"></span>
+    <button id="present-exit" type="button" onclick="exitPresentation()" aria-label="Salir del modo presentación (Esc)" class="h-7 sm:h-8 px-2.5 rounded-full bg-surface hover:bg-neutral-200 flex items-center gap-1 text-[10px] sm:text-[11px] font-bold transition-all">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+      <span id="present-exit-label">Salir</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL COMPLETO DEL ANEXO TÉCNICO (3 PESTAÑAS)                         -->
   <!-- ===================================================================== -->
   <div id="annex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-2 sm:p-6">
@@ -1713,45 +1762,108 @@
         </div>
 
         <!-- Pestaña 3: Glosario en Palabras Simples -->
-        <div id="annex-content-glosario" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">BRED</h4>
-            <p class="text-[11px] font-semibold text-brandDark">Baltimore Roundtable for Economic Democracy</p>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.</p>
+        <div id="annex-content-glosario" class="hidden grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Cabecera del glosario -->
+          <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-5 sm:px-6 rounded-[22px] bg-mint/60 border border-brandDark/15" data-no-i18n>
+            <div>
+              <span id="gloss-eyebrow" class="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-brandDark">Glosario · Lenguaje claro</span>
+              <h4 id="gloss-title" class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight mt-1">Términos clave para leer el proyecto sin jerga</h4>
+            </div>
+            <span id="gloss-meta" class="shrink-0 self-start sm:self-auto inline-flex items-center px-3 py-1.5 rounded-full bg-white border border-brandDark/15 text-[11px] sm:text-xs font-bold text-brandDark whitespace-nowrap">9 términos · 4 categorías</span>
           </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">LEDC</h4>
-            <p class="text-[11px] font-semibold text-brandDark">Latino Economic Development Center</p>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Financiamiento / capital paciente</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Capital semilla</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Asistencia técnica</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Cooperativa de trabajadores</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Utilidad neta</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Piloto</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-surface border border-neutral-200/70">
-            <h4 class="font-bold text-sm text-ink">Consulta exploratoria</h4>
-            <p class="text-xs text-muted mt-1 leading-relaxed">Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.</p>
-          </div>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="org" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Aliados locales</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">01</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">BRED</h4>
+            <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Baltimore Roundtable for Economic Democracy</p>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="org" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Aliados locales</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">02</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">LEDC</h4>
+            <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Latino Economic Development Center</p>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="fin" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Financiamiento</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">03</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Financiamiento / capital paciente</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="fin" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Financiamiento</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">04</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Capital semilla</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="coop" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Modelo cooperativo</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">05</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Cooperativa de trabajadores</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="coop" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Modelo cooperativo</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">06</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Utilidad neta</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">07</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Asistencia técnica</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">08</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Consulta exploratoria</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.</p>
+          </article>
+
+          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
+              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">09</span>
+            </div>
+            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Piloto</h4>
+            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.</p>
+          </article>
+
+          <!-- Cierre editorial del glosario -->
+          <article class="relative flex flex-col justify-between overflow-hidden p-5 rounded-[22px] bg-ink text-white border border-ink shadow-card" data-no-i18n>
+            <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-brandLight/20 blur-2xl" aria-hidden="true"></div>
+            <div class="relative">
+              <span id="gloss-quote-kicker" class="inline-flex items-center px-2.5 py-1 rounded-full bg-brandLight text-ink text-[10px] font-extrabold uppercase tracking-[0.12em]">En una frase</span>
+              <p id="gloss-quote" class="font-display font-extrabold text-xl sm:text-[22px] leading-snug mt-3.5 text-white">El dinero del delivery se queda en casa: en el restaurante, en el driver y en la comunidad.</p>
+            </div>
+            <p id="gloss-quote-sub" class="relative text-xs sm:text-[13px] text-neutral-300 mt-4 leading-relaxed">Esa es la prueba que el piloto de 3 meses busca demostrar con números.</p>
+          </article>
         </div>
       </div>
     </div>
@@ -1886,6 +1998,12 @@
         nextShortLast: 'Anexo',
         themeToDark: 'Activar modo oscuro',
         themeToLight: 'Activar modo claro',
+        presentEnter: 'Modo presentación (P)',
+        presentExit: 'Salir del modo presentación (Esc)',
+        presentPrev: 'Etapa anterior',
+        presentNext: 'Siguiente etapa',
+        presentNextLast: 'Abrir Marco Lógico',
+        presentExitShort: 'Salir',
         milesSuffix: ' millas',
         restSub: function(v) { return 'De la comida (-$' + v + ')'; },
         driverSub: function(m, tip) { return '$' + m + ' envío + $' + tip; },
@@ -1903,6 +2021,12 @@
         nextShortLast: 'Annex',
         themeToDark: 'Switch to dark mode',
         themeToLight: 'Switch to light mode',
+        presentEnter: 'Presentation mode (P)',
+        presentExit: 'Exit presentation mode (Esc)',
+        presentPrev: 'Previous stage',
+        presentNext: 'Next stage',
+        presentNextLast: 'Open Logical Framework',
+        presentExitShort: 'Exit',
         milesSuffix: ' miles',
         restSub: function(v) { return 'From food (-$' + v + ')'; },
         driverSub: function(m, tip) { return '$' + m + ' delivery + $' + tip; },
@@ -1911,6 +2035,55 @@
       }
     };
 
+    const GLOSSARY_UI = {
+      es: {
+        eyebrow: 'Glosario · Lenguaje claro',
+        title: 'Términos clave para leer el proyecto sin jerga',
+        meta: '9 términos · 4 categorías',
+        quoteKicker: 'En una frase',
+        quote: 'El dinero del delivery se queda en casa: en el restaurante, en el driver y en la comunidad.',
+        quoteSub: 'Esa es la prueba que el piloto de 3 meses busca demostrar con números.',
+        cats: {
+          org: 'Aliados locales',
+          fin: 'Financiamiento',
+          coop: 'Modelo cooperativo',
+          ops: 'Operación y apoyo'
+        }
+      },
+      en: {
+        eyebrow: 'Glossary · Plain language',
+        title: 'Key terms to read the project without jargon',
+        meta: '9 terms · 4 categories',
+        quoteKicker: 'In one sentence',
+        quote: 'Delivery money stays at home: with the restaurant, the driver, and the community.',
+        quoteSub: 'That is what the 3-month pilot aims to prove with numbers.',
+        cats: {
+          org: 'Local allies',
+          fin: 'Financing',
+          coop: 'Cooperative model',
+          ops: 'Operations & support'
+        }
+      }
+    };
+
+    function updateGlossaryUI() {
+      const g = GLOSSARY_UI[currentLang] || GLOSSARY_UI.es;
+      const setText = function(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      setText('gloss-eyebrow', g.eyebrow);
+      setText('gloss-title', g.title);
+      setText('gloss-meta', g.meta);
+      setText('gloss-quote-kicker', g.quoteKicker);
+      setText('gloss-quote', g.quote);
+      setText('gloss-quote-sub', g.quoteSub);
+      document.querySelectorAll('[data-gloss-cat]').forEach(function(el) {
+        const key = el.getAttribute('data-gloss-cat');
+        if (g.cats[key]) el.textContent = g.cats[key];
+      });
+    }
+
     /* ===================================================================== */
     /* ESTADO                                                               */
     /* ===================================================================== */
@@ -1918,6 +2091,7 @@
     let currentLang = 'es';
     let currentTheme = 'light';
     let currentAppKey = 'cliente';
+    let isPresenting = false;
 
     const I18N_ORIGINALS = {
       nodes: [],
@@ -2077,6 +2251,8 @@
       selectAppView(currentAppKey || 'cliente');
       calculateSplit();
       updateThemeToggle();
+      updatePresentationUI();
+      updateGlossaryUI();
     }
 
     /* ===================================================================== */
@@ -2209,6 +2385,7 @@
       const prevBtn = document.getElementById('btn-prev');
       if (prevBtn) prevBtn.disabled = activeSlide === 0;
       updateNextLabels();
+      updatePresentationUI();
 
       scrollActiveToTop();
     }
@@ -2258,6 +2435,104 @@
     });
 
     /* ===================================================================== */
+    /* MODO PRESENTACIÓN (pantalla completa con HUD mínimo)                  */
+    /* ===================================================================== */
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function updatePresentationUI() {
+      const ui = t();
+      const label = isPresenting ? ui.presentExit : ui.presentEnter;
+      const btn = document.getElementById('present-btn');
+      if (btn) {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-pressed', isPresenting ? 'true' : 'false');
+      }
+      const iconEnter = document.getElementById('present-icon-enter');
+      const iconExit = document.getElementById('present-icon-exit');
+      if (iconEnter) iconEnter.classList.toggle('hidden', isPresenting);
+      if (iconExit) iconExit.classList.toggle('hidden', !isPresenting);
+
+      const counter = document.getElementById('present-counter');
+      if (counter) {
+        counter.textContent = String(activeSlide).padStart(2, '0') + ' / ' + String(TOTAL_SLIDES - 1).padStart(2, '0');
+      }
+
+      const prev = document.getElementById('present-prev');
+      if (prev) {
+        prev.disabled = activeSlide === 0;
+        prev.setAttribute('aria-label', ui.presentPrev);
+      }
+      const next = document.getElementById('present-next');
+      if (next) next.setAttribute('aria-label', activeSlide === TOTAL_SLIDES - 1 ? ui.presentNextLast : ui.presentNext);
+      const exitBtn = document.getElementById('present-exit');
+      if (exitBtn) exitBtn.setAttribute('aria-label', ui.presentExit);
+      const exitLabel = document.getElementById('present-exit-label');
+      if (exitLabel) exitLabel.textContent = ui.presentExitShort;
+    }
+
+    function enterPresentation() {
+      if (isPresenting) return;
+      isPresenting = true;
+      document.documentElement.classList.add('presenting');
+      closeNavMenu();
+      // Evita ediciones accidentales del titular durante la presentación
+      document.querySelectorAll('#slide-0 [contenteditable="true"]').forEach(function(el) {
+        el.setAttribute('data-present-editable', 'true');
+        el.setAttribute('contenteditable', 'false');
+      });
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      updatePresentationUI();
+
+      const root = document.documentElement;
+      if (!getFullscreenElement()) {
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (typeof request === 'function') {
+          try {
+            const result = request.call(root, { navigationUI: 'hide' });
+            if (result && typeof result.catch === 'function') result.catch(function() {});
+          } catch (e) {}
+        }
+      }
+    }
+
+    function exitPresentation() {
+      if (!isPresenting) return;
+      isPresenting = false;
+      document.documentElement.classList.remove('presenting');
+      document.querySelectorAll('#slide-0 [data-present-editable="true"]').forEach(function(el) {
+        el.setAttribute('contenteditable', 'true');
+        el.removeAttribute('data-present-editable');
+      });
+      updatePresentationUI();
+
+      if (getFullscreenElement()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exit === 'function') {
+          try {
+            const result = exit.call(document);
+            if (result && typeof result.catch === 'function') result.catch(function() {});
+          } catch (e) {}
+        }
+      }
+    }
+
+    function togglePresentation() {
+      if (isPresenting) exitPresentation();
+      else enterPresentation();
+    }
+
+    function onFullscreenChange() {
+      if (!getFullscreenElement() && isPresenting) exitPresentation();
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+    /* ===================================================================== */
     /* TECLADO, RUEDA Y GESTO TÁCTIL                                        */
     /* ===================================================================== */
     window.addEventListener('keydown', function(e) {
@@ -2268,16 +2543,33 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (isPresenting) {
+          exitPresentation();
+          return;
+        }
         closeNavMenu();
         return;
       }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        togglePresentation();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
         e.preventDefault();
         stepSlide(1);
       }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault();
         stepSlide(-1);
+      }
+      if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      }
+      if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(TOTAL_SLIDES - 1);
       }
     });
 
@@ -2309,7 +2601,7 @@
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
       const target = e.target;
-      touchIgnore = !!(target.closest && target.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal'));
+      touchIgnore = !!(target.closest && target.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal, #present-hud'));
     }, { passive: true });
 
     window.addEventListener('touchend', function(e) {
