@@ -1762,108 +1762,113 @@
         </div>
 
         <!-- Pestaña 3: Glosario en Palabras Simples -->
-        <div id="annex-content-glosario" class="hidden grid-cols-1 md:grid-cols-2 gap-4">
+        <div id="annex-content-glosario" class="hidden rounded-[22px] border border-neutral-200/90 bg-white overflow-hidden">
           <!-- Cabecera del glosario -->
-          <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-5 sm:px-6 rounded-[22px] bg-mint/60 border border-brandDark/15" data-no-i18n>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 sm:px-7 py-5 bg-mint/60 border-b border-brandDark/15" data-no-i18n>
             <div>
               <span id="gloss-eyebrow" class="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-brandDark">Glosario · Lenguaje claro</span>
               <h4 id="gloss-title" class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight mt-1">Términos clave para leer el proyecto sin jerga</h4>
             </div>
-            <span id="gloss-meta" class="shrink-0 self-start sm:self-auto inline-flex items-center px-3 py-1.5 rounded-full bg-white border border-brandDark/15 text-[11px] sm:text-xs font-bold text-brandDark whitespace-nowrap">9 términos · 4 categorías</span>
+            <span id="gloss-meta" class="shrink-0 text-[11px] sm:text-xs font-bold text-brandDark whitespace-nowrap">9 términos · 4 categorías</span>
           </div>
 
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="org" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Aliados locales</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">01</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">BRED</h4>
-            <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Baltimore Roundtable for Economic Democracy</p>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.</p>
-          </article>
+          <div class="divide-y divide-neutral-200/80">
+            <!-- Aliados locales -->
+            <section class="px-5 sm:px-7 py-5 sm:py-6">
+              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
+                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+                <span data-gloss-cat="org" data-no-i18n>Aliados locales</span>
+              </h5>
+              <div class="divide-y divide-neutral-200/70">
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">BRED</h4>
+                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Baltimore Roundtable for Economic Democracy</p>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.</p>
+                </div>
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">LEDC</h4>
+                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Latino Economic Development Center</p>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.</p>
+                </div>
+              </div>
+            </section>
 
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="org" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Aliados locales</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">02</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">LEDC</h4>
-            <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Latino Economic Development Center</p>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.</p>
-          </article>
+            <!-- Financiamiento -->
+            <section class="px-5 sm:px-7 py-5 sm:py-6">
+              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
+                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+                <span data-gloss-cat="fin" data-no-i18n>Financiamiento</span>
+              </h5>
+              <div class="divide-y divide-neutral-200/70">
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Financiamiento / capital paciente</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.</p>
+                </div>
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Capital semilla</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.</p>
+                </div>
+              </div>
+            </section>
 
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="fin" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Financiamiento</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">03</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Financiamiento / capital paciente</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.</p>
-          </article>
+            <!-- Modelo cooperativo -->
+            <section class="px-5 sm:px-7 py-5 sm:py-6">
+              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
+                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+                <span data-gloss-cat="coop" data-no-i18n>Modelo cooperativo</span>
+              </h5>
+              <div class="divide-y divide-neutral-200/70">
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Cooperativa de trabajadores</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.</p>
+                </div>
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Utilidad neta</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.</p>
+                </div>
+              </div>
+            </section>
 
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="fin" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Financiamiento</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">04</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Capital semilla</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.</p>
-          </article>
-
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="coop" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Modelo cooperativo</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">05</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Cooperativa de trabajadores</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.</p>
-          </article>
-
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="coop" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Modelo cooperativo</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">06</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Utilidad neta</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.</p>
-          </article>
-
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">07</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Asistencia técnica</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.</p>
-          </article>
-
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">08</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Consulta exploratoria</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.</p>
-          </article>
-
-          <article class="flex flex-col p-5 rounded-[22px] bg-surface border border-neutral-200/80 hover:border-brandDark/25 hover:shadow-card transition-all">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span data-gloss-cat="ops" data-no-i18n class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-neutral-200/80 text-[10px] font-extrabold uppercase tracking-[0.12em] text-brandDark">Operación y apoyo</span>
-              <span class="text-[11px] font-extrabold tabular-nums text-neutral-400">09</span>
-            </div>
-            <h4 class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight">Piloto</h4>
-            <p class="text-sm sm:text-[15px] text-neutral-600 mt-2.5 leading-relaxed">Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.</p>
-          </article>
-
-          <!-- Cierre editorial del glosario -->
-          <article class="relative flex flex-col justify-between overflow-hidden p-5 rounded-[22px] bg-ink text-white border border-ink shadow-card" data-no-i18n>
-            <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-brandLight/20 blur-2xl" aria-hidden="true"></div>
-            <div class="relative">
-              <span id="gloss-quote-kicker" class="inline-flex items-center px-2.5 py-1 rounded-full bg-brandLight text-ink text-[10px] font-extrabold uppercase tracking-[0.12em]">En una frase</span>
-              <p id="gloss-quote" class="font-display font-extrabold text-xl sm:text-[22px] leading-snug mt-3.5 text-white">El dinero del delivery se queda en casa: en el restaurante, en el driver y en la comunidad.</p>
-            </div>
-            <p id="gloss-quote-sub" class="relative text-xs sm:text-[13px] text-neutral-300 mt-4 leading-relaxed">Esa es la prueba que el piloto de 3 meses busca demostrar con números.</p>
-          </article>
+            <!-- Operación y apoyo -->
+            <section class="px-5 sm:px-7 py-5 sm:py-6">
+              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
+                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+                <span data-gloss-cat="ops" data-no-i18n>Operación y apoyo</span>
+              </h5>
+              <div class="divide-y divide-neutral-200/70">
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Asistencia técnica</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.</p>
+                </div>
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Consulta exploratoria</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.</p>
+                </div>
+                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                  <div>
+                    <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Piloto</h4>
+                  </div>
+                  <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.</p>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>
@@ -2040,9 +2045,6 @@
         eyebrow: 'Glosario · Lenguaje claro',
         title: 'Términos clave para leer el proyecto sin jerga',
         meta: '9 términos · 4 categorías',
-        quoteKicker: 'En una frase',
-        quote: 'El dinero del delivery se queda en casa: en el restaurante, en el driver y en la comunidad.',
-        quoteSub: 'Esa es la prueba que el piloto de 3 meses busca demostrar con números.',
         cats: {
           org: 'Aliados locales',
           fin: 'Financiamiento',
@@ -2054,9 +2056,6 @@
         eyebrow: 'Glossary · Plain language',
         title: 'Key terms to read the project without jargon',
         meta: '9 terms · 4 categories',
-        quoteKicker: 'In one sentence',
-        quote: 'Delivery money stays at home: with the restaurant, the driver, and the community.',
-        quoteSub: 'That is what the 3-month pilot aims to prove with numbers.',
         cats: {
           org: 'Local allies',
           fin: 'Financing',
@@ -2075,9 +2074,6 @@
       setText('gloss-eyebrow', g.eyebrow);
       setText('gloss-title', g.title);
       setText('gloss-meta', g.meta);
-      setText('gloss-quote-kicker', g.quoteKicker);
-      setText('gloss-quote', g.quote);
-      setText('gloss-quote-sub', g.quoteSub);
       document.querySelectorAll('[data-gloss-cat]').forEach(function(el) {
         const key = el.getAttribute('data-gloss-cat');
         if (g.cats[key]) el.textContent = g.cats[key];
@@ -2712,7 +2708,7 @@
           btn.classList.remove('text-neutral-600', 'font-semibold');
           btn.classList.add('bg-black', 'text-white', 'font-bold');
           content.classList.remove('hidden');
-          if (name === 'arboles' || name === 'glosario') content.classList.add('grid');
+          if (name === 'arboles') content.classList.add('grid');
         } else {
           btn.classList.remove('bg-black', 'text-white', 'font-bold');
           btn.classList.add('text-neutral-600', 'font-semibold');
