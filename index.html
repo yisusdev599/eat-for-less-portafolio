@@ -535,6 +535,7 @@
     }
     #present-hud { display: none; }
     html.presenting #present-hud { display: flex; }
+    html.annex-open #present-hud { display: none !important; }
     html.presenting .slide {
       padding-top: 1.5rem;
       padding-bottom: 4.25rem;
@@ -1608,21 +1609,28 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL COMPLETO DEL ANEXO TÉCNICO (3 PESTAÑAS)                         -->
+  <!-- ANEXO TÉCNICO A PÁGINA COMPLETA (3 PESTAÑAS)                          -->
   <!-- ===================================================================== -->
-  <div id="annex-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-2 sm:p-6">
-    <div class="selectable bg-white rounded-[22px] sm:rounded-[28px] max-w-5xl w-full max-h-[92dvh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-neutral-200 overflow-hidden">
-      <div class="px-3 sm:px-6 py-3 sm:py-4 border-b border-neutral-100 flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-2.5 md:gap-3 bg-white shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg viewBox="0 0 120 120" class="w-9 h-9 shrink-0 rounded-[12px]" aria-hidden="true"><use href="#efl-icon"/></svg>
-          <div class="min-w-0">
-            <span class="block text-[10px] font-bold uppercase tracking-widest text-brandDark truncate">Anexo Técnico · Eat for less (EFL) · Gaithersburg, MD</span>
-            <h3 class="font-display font-extrabold text-base sm:text-xl text-ink leading-tight">Marco Lógico, Árboles y Glosario</h3>
+  <div id="annex-modal" class="fixed inset-0 z-50 hidden flex-col bg-white">
+    <div class="selectable flex-1 min-h-0 w-full flex flex-col overflow-hidden">
+      <!-- Cabecera de página -->
+      <div class="shrink-0 bg-white border-b border-neutral-200/90">
+        <div class="max-w-5xl mx-auto w-full px-4 sm:px-7 pt-3.5 sm:pt-5 pb-3 sm:pb-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg viewBox="0 0 120 120" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-[12px]" aria-hidden="true"><use href="#efl-icon"/></svg>
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-brandDark truncate">Anexo Técnico · Eat for less (EFL) · Gaithersburg, MD</span>
+                <h3 class="font-display font-extrabold text-lg sm:text-2xl text-ink leading-tight mt-0.5">Marco Lógico, Árboles y Glosario</h3>
+              </div>
+            </div>
+            <button onclick="closeAnnexModal()" aria-label="Cerrar" title="Cerrar" class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-full border border-neutral-200/80 bg-white hover:bg-surface text-[11px] sm:text-xs font-bold text-ink transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span id="annex-close-label" data-no-i18n>Cerrar</span>
+            </button>
           </div>
-        </div>
 
-        <div class="flex items-center gap-2 w-full md:w-auto">
-          <div class="no-scrollbar inline-flex bg-surface p-1 rounded-full border border-neutral-200/80 overflow-x-auto max-w-full flex-1 md:flex-none min-w-0">
+          <div class="no-scrollbar mt-3 sm:mt-4 inline-flex bg-surface p-1 rounded-full border border-neutral-200/80 overflow-x-auto max-w-full">
             <button onclick="switchAnnexTab('marco')" id="annex-tab-marco" class="annex-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-black text-white transition-all whitespace-nowrap">
               Matriz de Marco Lógico
             </button>
@@ -1633,13 +1641,12 @@
               Glosario en Palabras Simples
             </button>
           </div>
-          <button onclick="closeAnnexModal()" aria-label="Cerrar" class="shrink-0 w-9 h-9 rounded-full bg-surface hover:bg-neutral-200 flex items-center justify-center text-sm font-bold text-ink">
-            ✕
-          </button>
         </div>
       </div>
 
-      <div class="p-3 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 text-sm text-ink">
+      <!-- Cuerpo de la página -->
+      <div id="annex-scroll" class="flex-1 min-h-0 overflow-y-auto bg-white">
+        <div class="max-w-5xl mx-auto w-full px-4 sm:px-7 py-5 sm:py-7 text-sm text-ink">
         <!-- Pestaña 1: Matriz de Marco Lógico -->
         <div id="annex-content-marco" class="space-y-4">
           <div class="overflow-x-auto border border-neutral-200 rounded-2xl">
@@ -1762,35 +1769,34 @@
         </div>
 
         <!-- Pestaña 3: Glosario en Palabras Simples -->
-        <div id="annex-content-glosario" class="hidden rounded-[22px] border border-neutral-200/90 bg-white overflow-hidden">
-          <!-- Cabecera del glosario -->
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 sm:px-7 py-5 bg-mint/60 border-b border-brandDark/15" data-no-i18n>
-            <div>
-              <span id="gloss-eyebrow" class="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-brandDark">Glosario · Lenguaje claro</span>
-              <h4 id="gloss-title" class="font-display font-extrabold text-lg sm:text-xl text-ink leading-tight mt-1">Términos clave para leer el proyecto sin jerga</h4>
+        <div id="annex-content-glosario" class="hidden">
+          <header class="pb-5 sm:pb-6 border-b-2 border-neutral-200" data-no-i18n>
+            <span id="gloss-eyebrow" class="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-brandDark">Glosario · Lenguaje claro</span>
+            <div class="mt-1.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <h4 id="gloss-title" class="font-display font-extrabold text-2xl sm:text-[30px] text-ink leading-[1.12] tracking-tight">Términos clave para leer el proyecto sin jerga</h4>
+              <span id="gloss-meta" class="shrink-0 text-xs font-bold text-muted whitespace-nowrap sm:pb-1">9 términos · 4 categorías</span>
             </div>
-            <span id="gloss-meta" class="shrink-0 text-[11px] sm:text-xs font-bold text-brandDark whitespace-nowrap">9 términos · 4 categorías</span>
-          </div>
+          </header>
 
-          <div class="divide-y divide-neutral-200/80">
+          <div class="divide-y divide-neutral-200">
             <!-- Aliados locales -->
-            <section class="px-5 sm:px-7 py-5 sm:py-6">
-              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
-                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+            <section class="grid md:grid-cols-[190px_1fr] gap-x-8 py-6 sm:py-7">
+              <h5 class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-3.5 md:mb-0 md:items-start md:pt-[5px]">
+                <span class="inline-block w-2 h-2 rounded-full bg-brandLight shrink-0" aria-hidden="true"></span>
                 <span data-gloss-cat="org" data-no-i18n>Aliados locales</span>
               </h5>
-              <div class="divide-y divide-neutral-200/70">
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+              <div class="divide-y divide-neutral-200">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">BRED</h4>
-                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Baltimore Roundtable for Economic Democracy</p>
+                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-0.5 leading-snug">Baltimore Roundtable for Economic Democracy</p>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.</p>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">LEDC</h4>
-                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-1 leading-snug">Latino Economic Development Center</p>
+                    <p class="text-xs sm:text-[13px] font-semibold text-brandDark mt-0.5 leading-snug">Latino Economic Development Center</p>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.</p>
                 </div>
@@ -1798,19 +1804,19 @@
             </section>
 
             <!-- Financiamiento -->
-            <section class="px-5 sm:px-7 py-5 sm:py-6">
-              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
-                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+            <section class="grid md:grid-cols-[190px_1fr] gap-x-8 py-6 sm:py-7">
+              <h5 class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-3.5 md:mb-0 md:items-start md:pt-[5px]">
+                <span class="inline-block w-2 h-2 rounded-full bg-brandLight shrink-0" aria-hidden="true"></span>
                 <span data-gloss-cat="fin" data-no-i18n>Financiamiento</span>
               </h5>
-              <div class="divide-y divide-neutral-200/70">
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+              <div class="divide-y divide-neutral-200">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Financiamiento / capital paciente</h4>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.</p>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Capital semilla</h4>
                   </div>
@@ -1820,19 +1826,19 @@
             </section>
 
             <!-- Modelo cooperativo -->
-            <section class="px-5 sm:px-7 py-5 sm:py-6">
-              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
-                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+            <section class="grid md:grid-cols-[190px_1fr] gap-x-8 py-6 sm:py-7">
+              <h5 class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-3.5 md:mb-0 md:items-start md:pt-[5px]">
+                <span class="inline-block w-2 h-2 rounded-full bg-brandLight shrink-0" aria-hidden="true"></span>
                 <span data-gloss-cat="coop" data-no-i18n>Modelo cooperativo</span>
               </h5>
-              <div class="divide-y divide-neutral-200/70">
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+              <div class="divide-y divide-neutral-200">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Cooperativa de trabajadores</h4>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.</p>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Utilidad neta</h4>
                   </div>
@@ -1842,25 +1848,25 @@
             </section>
 
             <!-- Operación y apoyo -->
-            <section class="px-5 sm:px-7 py-5 sm:py-6">
-              <h5 class="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-4">
-                <span class="inline-block w-5 h-[2px] rounded-full bg-brandLight" aria-hidden="true"></span>
+            <section class="grid md:grid-cols-[190px_1fr] gap-x-8 py-6 sm:py-7">
+              <h5 class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brandDark mb-3.5 md:mb-0 md:items-start md:pt-[5px]">
+                <span class="inline-block w-2 h-2 rounded-full bg-brandLight shrink-0" aria-hidden="true"></span>
                 <span data-gloss-cat="ops" data-no-i18n>Operación y apoyo</span>
               </h5>
-              <div class="divide-y divide-neutral-200/70">
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+              <div class="divide-y divide-neutral-200">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Asistencia técnica</h4>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.</p>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Consulta exploratoria</h4>
                   </div>
                   <p class="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.</p>
                 </div>
-                <div class="grid md:grid-cols-[240px_1fr] gap-1.5 md:gap-8 py-4 first:pt-0 last:pb-0">
+                <div class="grid sm:grid-cols-[210px_1fr] gap-1 sm:gap-6 py-4 first:pt-0 last:pb-0">
                   <div>
                     <h4 class="font-display font-extrabold text-[17px] sm:text-lg text-ink leading-snug">Piloto</h4>
                   </div>
@@ -1869,6 +1875,7 @@
               </div>
             </section>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -2009,6 +2016,7 @@
         presentNext: 'Siguiente etapa',
         presentNextLast: 'Abrir Marco Lógico',
         presentExitShort: 'Salir',
+        annexClose: 'Cerrar',
         milesSuffix: ' millas',
         restSub: function(v) { return 'De la comida (-$' + v + ')'; },
         driverSub: function(m, tip) { return '$' + m + ' envío + $' + tip; },
@@ -2032,6 +2040,7 @@
         presentNext: 'Next stage',
         presentNextLast: 'Open Logical Framework',
         presentExitShort: 'Exit',
+        annexClose: 'Close',
         milesSuffix: ' miles',
         restSub: function(v) { return 'From food (-$' + v + ')'; },
         driverSub: function(m, tip) { return '$' + m + ' delivery + $' + tip; },
@@ -2467,6 +2476,8 @@
       if (exitBtn) exitBtn.setAttribute('aria-label', ui.presentExit);
       const exitLabel = document.getElementById('present-exit-label');
       if (exitLabel) exitLabel.textContent = ui.presentExitShort;
+      const annexCloseLabel = document.getElementById('annex-close-label');
+      if (annexCloseLabel) annexCloseLabel.textContent = ui.annexClose;
     }
 
     function enterPresentation() {
@@ -2685,12 +2696,14 @@
     }
 
     /* ===================================================================== */
-    /* MODAL DEL ANEXO TÉCNICO                                              */
+    /* ANEXO TÉCNICO (PÁGINA COMPLETA)                                       */
     /* ===================================================================== */
     function openAnnexModal(tab) {
       const modal = document.getElementById('annex-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.documentElement.classList.add('annex-open');
+      closeNavMenu();
       switchAnnexTab(tab || 'marco');
     }
 
@@ -2698,6 +2711,7 @@
       const modal = document.getElementById('annex-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.documentElement.classList.remove('annex-open');
     }
 
     function switchAnnexTab(tab) {
@@ -2716,6 +2730,8 @@
           content.classList.remove('grid');
         }
       });
+      const scroll = document.getElementById('annex-scroll');
+      if (scroll) scroll.scrollTop = 0;
     }
 
     /* ===================================================================== */
