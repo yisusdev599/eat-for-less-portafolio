@@ -200,8 +200,8 @@
 
     /* ---------- Portada: resaltado de marca, retrato y halos ---------- */
     .marker-highlight {
-      background: linear-gradient(180deg, transparent 60%, #90dd69 60%, #90dd69 94%, transparent 94%);
-      padding: 0 0.14em;
+      background: linear-gradient(180deg, transparent 86%, #8CD964 86%, #8CD964 100%);
+      padding: 0 0.06em;
       border-radius: 0.18em;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
@@ -730,6 +730,247 @@
     html.efl-swap footer > div,
     html.efl-swap #annex-modal > div {
       animation: eflSwapIn 0.32s ease;
+    }
+
+    /* ===================================================================== */
+    /* PANTALLA DE MARCA (INTRO / CIERRE): LOGO SOBRE FONDO VERDE            */
+    /* ===================================================================== */
+    #brand-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      overflow: hidden;
+      background: #0B3A25;
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.38);
+      will-change: transform;
+    }
+    #brand-curtain.is-active { display: block; }
+    #brand-curtain.is-leaving {
+      transform: translateY(-101%);
+      border-bottom-left-radius: clamp(30px, 6vw, 64px);
+      border-bottom-right-radius: clamp(30px, 6vw, 64px);
+      transition:
+        transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+        border-radius 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+      pointer-events: none;
+    }
+    .brand-curtain-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(125% 100% at 50% 36%, #3FAE7A 0%, #1E7A50 46%, #0A3522 100%);
+    }
+    .brand-curtain-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.3px, transparent 1.6px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 0%, rgba(0, 0, 0, 0.55) 52%, transparent 82%);
+      mask-image: radial-gradient(closest-side at 50% 46%, #000 0%, rgba(0, 0, 0, 0.55) 52%, transparent 82%);
+      opacity: 0.75;
+    }
+    .brand-curtain-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(closest-side at 50% 44%, rgba(144, 221, 105, 0.38), transparent 72%);
+      mix-blend-mode: screen;
+    }
+    .brand-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .brand-ring-outer {
+      width: min(96vmin, 150vw);
+      height: min(96vmin, 150vw);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .brand-ring-dash {
+      width: min(66vmin, 118vw);
+      height: min(66vmin, 118vw);
+      border: 2px dashed rgba(214, 245, 196, 0.30);
+      animation: brandSpin 34s linear infinite;
+    }
+    .brand-ring-dash::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: #90DD69;
+      box-shadow: 0 0 0 6px rgba(144, 221, 105, 0.22);
+    }
+    @keyframes brandSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .brand-curtain-inner {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(24px, 5vh, 48px) 24px;
+      will-change: transform, opacity;
+    }
+    #brand-curtain.is-leaving .brand-curtain-inner,
+    #brand-curtain.is-leaving .brand-curtain-foot {
+      transform: translateY(42vh) scale(0.94);
+      opacity: 0;
+      transition:
+        transform 0.62s cubic-bezier(0.5, 0, 0.75, 0.25),
+        opacity 0.42s ease;
+    }
+    .brand-logo-wrap {
+      position: relative;
+      width: clamp(108px, 20vmin, 158px);
+      height: clamp(108px, 20vmin, 158px);
+      margin-bottom: clamp(20px, 4vh, 34px);
+    }
+    .brand-logo-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 30%;
+      border: 2px solid rgba(214, 245, 196, 0.85);
+      animation: brandRingPulse 1.35s cubic-bezier(0.16, 0.84, 0.44, 1) 0.32s both;
+    }
+    .brand-logo-ring-2 {
+      border-color: rgba(144, 221, 105, 0.7);
+      animation-delay: 0.52s;
+    }
+    @keyframes brandRingPulse {
+      0% { opacity: 0.9; transform: scale(0.94); }
+      100% { opacity: 0; transform: scale(2.05); }
+    }
+    .brand-logo-tile {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 29%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12%;
+      box-shadow:
+        0 34px 70px -22px rgba(4, 26, 15, 0.62),
+        0 10px 24px -10px rgba(4, 26, 15, 0.4),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      animation: brandTileIn 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.18) both;
+    }
+    .brand-logo-tile svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 444 / 448;
+      filter: drop-shadow(0 6px 10px rgba(20, 29, 20, 0.18));
+    }
+    @keyframes brandTileIn {
+      0% { opacity: 0; transform: scale(0.45) rotate(-14deg); }
+      55% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .brand-wordmark {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 6.6vmin, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 10px 30px rgba(4, 26, 15, 0.35);
+      animation: brandWordIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+    @keyframes brandWordIn {
+      0% { opacity: 0; transform: translateY(20px); letter-spacing: 0.06em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: -0.03em; }
+    }
+    .brand-line {
+      margin-top: clamp(8px, 1.8vh, 14px);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: clamp(13px, 2.3vmin, 18px);
+      letter-spacing: 0.01em;
+      color: #D9F6C6;
+      animation: brandTagIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+    #brand-curtain[data-mode="outro"] .brand-line {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(17px, 3.4vmin, 28px);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      padding-left: 0.26em;
+    }
+    @keyframes brandTagIn {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .brand-bar {
+      margin-top: clamp(22px, 4.6vh, 42px);
+      width: clamp(124px, 22vmin, 190px);
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      animation: brandTagIn 0.4s ease 0.3s both;
+    }
+    .brand-bar > span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #D9F6C6, #90DD69);
+      transform-origin: left center;
+      animation: brandBarFill 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) 0.35s both;
+    }
+    @keyframes brandBarFill {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .brand-curtain-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: max(20px, env(safe-area-inset-bottom, 0px) + 16px);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      animation: brandTagIn 0.6s ease 0.55s both;
+      will-change: transform, opacity;
+    }
+    .brand-curtain-foot::before,
+    .brand-curtain-foot::after {
+      content: '';
+      width: clamp(18px, 6vw, 42px);
+      height: 1px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #brand-curtain *,
+      #brand-curtain *::before,
+      #brand-curtain *::after { animation: none !important; transition: none !important; }
     }
 
     /* ===================================================================== */
@@ -2223,6 +2464,29 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- PANTALLA DE MARCA (INTRO / CIERRE): LOGO SOBRE FONDO VERDE            -->
+  <!-- ===================================================================== -->
+  <div id="brand-curtain" data-no-i18n aria-hidden="true">
+    <div class="brand-curtain-bg">
+      <span class="brand-ring brand-ring-outer"></span>
+      <span class="brand-ring brand-ring-dash"></span>
+    </div>
+    <div class="brand-curtain-inner">
+      <div class="brand-logo-wrap">
+        <span class="brand-logo-ring brand-logo-ring-2"></span>
+        <span class="brand-logo-ring"></span>
+        <div class="brand-logo-tile">
+          <svg viewBox="0 0 444 448"><use href="#efl-logo"/></svg>
+        </div>
+      </div>
+      <div class="brand-wordmark">Eat for less</div>
+      <div class="brand-line" id="brand-curtain-line">El dinero se queda en casa.</div>
+      <div class="brand-bar" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="brand-curtain-foot">EFL · Gaithersburg, MD</div>
+  </div>
+
       <script>
     const EN_MAP = {"App Driver":"Driver App","App Cliente - Pide Local":"Customer App - Order Local","$0.20 EFL · 100% propina":"$0.20 EFL · 100% tip","Anexo Técnico":"Technical Annex","Matriz":"Matrix","Árboles":"Trees","Glosario":"Glossary","Inicio":"Home","La Historia":"The Story","El Problema":"The Problem","Cómo Reparte":"How It Splits","Lo que Avanzó":"What's Built","El Piloto":"The Pilot","Equipo":"Team","Etapas":"Stages","Recorrido de la propuesta":"Proposal walkthrough","Portada · La Idea":"Cover · The Idea","Cómo Reparte EFL":"How EFL Splits","El Piloto de 3 Meses":"The 3-Month Pilot","Equipo y Apoyo":"Team & Support","Marco Lógico y Glosario":"Logical Framework & Glossary","Marco Lógico":"Logical Framework","El delivery local donde el dinero se queda en casa":"Local delivery where the money stays at home","Plataforma local con visión cooperativa en Gaithersburg, Maryland — diseñada desde la calle para drivers y restaurantes de la comunidad.":"A local platform with a cooperative vision in Gaithersburg, Maryland — designed from the street up for drivers and restaurants in the community.","Reparto claro":"Clear split","Orden Local":"Local Order","$2.00 / milla":"$2.00 / mile","100% Propina":"100% Tip","El dinero se queda en casa.":"The money stays at home.","Drivers y restaurantes locales conservan lo que producen.":"Local drivers and restaurants keep what they earn.","Local & Justo":"Local & Fair","10% Comisión":"10% Commission","Solo sobre la comida. Sin drenaje corporativo.":"Food only. No corporate drain.","App Restaurante":"Restaurant App","Gestión de pedidos y tiempos reales":"Order and real-time prep management","● Partner EFL":"● EFL Partner","Pedidos activos":"Active orders","#MAR-1 · Orden local":"#MAR-1 · Local order","Listo 12m":"Ready 12m","#MAR-2 · En cocina":"#MAR-2 · In kitchen","Prep 8m":"Prep 8m","App Driver:":"Driver App:","Una orden a la vez":"One order at a time","$1.80 por milla + 100% propina":"$1.80 per mile + 100% tip","Fondo cooperativo":"Cooperative Fund","Fondo del 50% de la utilidad neta para los drivers activos.":"50% of net profit goes to active drivers.","Visión cooperativa real en Montgomery County.":"Real cooperative vision in Montgomery County.","Ganancias":"Earnings","Fondo 50%":"50% Fund","· Cofundador y CEO":"· Co-founder & CEO","Restaurante":"Restaurant","10% solo comida":"10% on food only","Sin comisión sobre el envío ni el total.":"No commission on delivery or the total.","Driver":"Driver","$1.80 driver + $0.20 EFL · 100% propina.":"$1.80 driver + $0.20 EFL · 100% tip.","Cooperativa":"Cooperative","Fondo del 50%":"50% Fund","De la utilidad neta para drivers activos.":"Of net profit for active drivers.","En marcha":"Live","Primera orden completa · 12 Dic 2026.":"First complete order · Dec 12, 2026.","Etapa 01 / 06 — La Historia: Por qué nace Eat for less":"Stage 01 / 06 — The Story: Why Eat for less exists","El Origen Real · No desde una oficina":"The Real Origin · Not from an office","Martin Segovia: experiencia en proyectos y ruta diaria en Maryland":"Martin Segovia: project experience and daily routes in Maryland","Propósito: que el dinero se quede en casa":"Purpose: keep the money at home","Drivers + Restaurantes de la comunidad":"Community Drivers + Restaurants","La Pregunta Fundacional":"The Founding Question","“¿Qué pasa si el reparto es simple, visible y justo desde el diseño?”":"“What if the split were simple, visible, and fair by design?”","De la idea a la prueba real en barrio":"From idea to a real neighborhood test","Ver El Problema →":"See The Problem →","Línea de Tiempo del Nacimiento de EFL":"Timeline: How EFL Was Born","3 Hitos Clave":"3 Key Milestones","Raíces y Trayectoria":"Roots & Background","De El Salvador a Maryland":"From El Salvador to Maryland","Experiencia formulando proyectos comunitarios en El Salvador aplicada al ecosistema laboral y gastronómico de Gaithersburg.":"Experience designing community projects in El Salvador, applied to Gaithersburg's labor and restaurant ecosystem.","Trabajo de Campo":"Field Work","Diagnóstico desde el asiento del conductor":"Diagnosis from the driver's seat","Manejando entregas en Maryland, Martin identifica el drenaje de comisiones y diseña una regla de reparto visible y cooperativa.":"Delivering in Maryland, Martin identifies how commissions drain earnings and designs a visible, cooperative split rule.","12 Dic 2026 · Validación":"Dec 12, 2026 · Validation","Prueba MAR-1 con Kevin Segovia":"MAR-1 test with Kevin Segovia","Kevin Segovia desarrolla y diseña las 3 apps, la administración está en definición y Martin ejecuta la primera orden completa de principio a fin.":"Kevin Segovia develops and designs the 3 apps, administration is still being defined, and Martin executes the first complete order end to end.","Etapa 02 / 06 — El Problema":"Stage 02 / 06 — The Problem","Las plataformas grandes drenan la economía local.":"Big platforms drain the local economy.","Restaurantes Locales":"Local Restaurants","Comisiones altas sobre el total":"High commissions on the total","El restaurante local paga comisiones altas, calculadas sobre el total de la orden, drenando el margen de cada comida preparada en el barrio.":"Local restaurants pay high commissions calculated on the whole order, draining the margin of every meal prepared in the neighborhood.","Propuesta EFL: 10% solo sobre la comida":"EFL proposal: 10% on food only","Drivers Repartidores":"Delivery Drivers","Opacidad por milla tras gasolina y desgaste":"Opaque per-mile pay after gas and wear","Desde la experiencia directa del cofundador y CEO como driver: el repartidor muchas veces no sabe con claridad cuánto le queda por milla después de gasolina y desgaste del carro.":"From the co-founder and CEO's firsthand experience as a driver: couriers often do not know clearly how much is left per mile after gas and vehicle wear.","Propuesta EFL: $1.80/mi + 100% propina + Fondo 50%":"EFL proposal: $1.80/mi + 100% tip + 50% Fund","Clientes de la Comunidad":"Community Customers","Cargos ocultos al cliente":"Hidden customer fees","El cliente paga cargos que no entiende. Pierden primero los drivers y luego los clientes; la corporación lejana siempre gana.":"Customers pay fees they don't understand. Drivers lose first and customers next; the distant corporation always wins.","Propuesta EFL: Reparto visible y 1 driver = 1 orden":"EFL proposal: Visible split and 1 driver = 1 order","Pregunta de Fondo":"Core Question","“¿Qué pasa si el reparto es simple, visible y justo desde el diseño para que el dinero no se vaya?”":"“What if the split were simple, visible, and fair by design so the money doesn't leave?”","Ver Cómo Reparte EFL →":"See How EFL Splits It →","Etapa 03 / 06 — Cómo Reparte EFL & Visión Cooperativa":"Stage 03 / 06 — How EFL Splits It & Cooperative Vision","Reparto visible en pantalla y simulador en vivo.":"A visible split on screen and a live simulator.","No sobre el delivery ni sobre el total de la orden.":"Not on delivery or on the order total.","Envío Transparente":"Transparent Delivery","$2.00 por milla":"$2.00 per mile","para el driver y":"to the driver and","para la plataforma.":"to the platform.","Propina Íntegra":"Full Tip","100% del driver":"100% for the driver","La propina llega completa a quien hace el trabajo.":"The tip reaches in full the person doing the work.","Sin Subsidios":"No Subsidies","1 driver = 1 orden":"1 driver = 1 order","El cliente bueno no subsidia una orden mala.":"Good customers don't subsidize bad orders.","Primer Paso Cooperativo · LLC en Maryland":"First Cooperative Step · Maryland LLC","Fondo del 50% de la utilidad neta anual":"50% fund of annual net profit","Reservado para los drivers activos al cierre del año. Estructura legal definida con asistencia técnica especializada.":"Reserved for active drivers at year-end. Legal structure to be defined with specialized technical assistance.","Ejemplo con Cifras · Simulador":"Numbers Example · Simulator","Desglose por orden en vivo":"Live per-order breakdown","Comida":"Food","Envío (millas)":"Delivery (miles)","Propina":"Tip","Apuesta por volumen local y confianza, no extracción por orden.":"A bet on local volume and trust, not extraction per order.","Etapa 04 / 06 — Lo que ya Avanzó":"Stage 04 / 06 — What's Already Built","Tres aplicaciones que se hablan entre sí.":"Three apps that talk to each other.","1. App Cliente":"1. Customer App","2. App Restaurante":"2. Restaurant App","3. App Driver":"3. Driver App","Canal de Recogida":"Pickup Channel","● Operando":"● Operating","Lo que falta antes del lanzamiento (dicho honesto):":"What's still missing before launch (honestly):","✓ Prueba de principio a fin · 12 de diciembre de 2026":"✓ End-to-end test · December 12, 2026","Primera orden completa: MAR-1":"First complete order: MAR-1","El cofundador y CEO hizo los tres roles y manejó físicamente ambas rutas en Gaithersburg:":"The co-founder and CEO played all three roles and physically ran both routes in Gaithersburg:","alertó y aceptó con tiempo de preparación.":"alerted and accepted with a prep time.","recibió oferta con ganancia visible antes de aceptar.":"received an offer with visible earnings before accepting.","GPS Estricto:":"Strict GPS:","bloqueó confirmar llegada estando lejos en recogida y entrega.":"blocked confirming arrival while far from pickup and delivery.","Evidencia:":"Evidence:","recogida verificada con foto y entrega en mano.":"pickup verified by photo and hand-delivered.","Canal Recogida ($2.00/mi sin comisión)":"Pickup Channel ($2.00/mi, no commission)","Cotización verificada ✓":"Quote verified ✓","Etapa 05 / 06 — El Piloto de 3 Meses":"Stage 05 / 06 — The 3-Month Pilot","Gaithersburg / Montgomery Village: probar en pequeño.":"Gaithersburg / Montgomery Village: test small.","Diseño del Piloto (3 Meses)":"Pilot Design (3 Months)","1 Barrio · Medible":"1 Neighborhood · Measurable","Restaurantes":"Restaurants","2 por tipo de comida":"2 per cuisine type","Drivers inscritos":"Drivers signed up","Activos por franja":"Active per time slot","Registro libre":"Open registration","Inscripción natural":"Organic sign-up","Qué se evalúa:":"What is evaluated:","órdenes completadas, ganancia real por milla del driver después de gasolina, ingreso de la plataforma por orden, tiempos de entrega y si clientes y restaurantes repiten.":"completed orders, real driver earnings per mile after gas, platform revenue per order, delivery times, and whether customers and restaurants come back.","Escala controlada:":"Controlled scale:","sin límite de restaurantes ni drivers inscritos (corre natural); al empezar a invitar clientes se apunta a 6 locales en la misma zona y ~15 drivers inscritos (menos activos por franja para que cada driver vea movimiento real).":"no cap on restaurants or drivers signing up (it runs organically); when inviting customers begins, the target is 6 local restaurants in the same area and ~15 drivers signed up (fewer active per time slot so each driver sees real volume).","Hipótesis: terminado el mes 3, la plataforma paga su equipo con su propio ingreso por órdenes.":"Hypothesis: by the end of month 3, the platform pays its team with its own order revenue.","5 Líneas Presupuestarias a Cotizar":"5 Budget Lines to Quote","Apoyo técnico y financiero por 3 meses":"Technical and financial support for 3 months","1) Campaña publicitaria local":"1) Local advertising campaign","y":"and","2) Equipo técnico y de operación durante los 3 meses":"2) Technical and operations team for 3 months",". El monto no se inventa: se cierra con cotizaciones de estas 5 líneas:":". The amount is not invented: it is finalized with quotes for these 5 lines:","1. Campaña publicitaria":"1. Advertising campaign","Diseño, materiales, pauta local y evaluación":"Design, materials, local media buying, and evaluation","2. Equipo técnico":"2. Technical team","Desarrollo y mantenimiento de las 3 apps":"Development and maintenance of the 3 apps","3. Operación y administración":"3. Operations and administration","Soporte en horario y reclutamiento local":"Scheduled support and local recruiting","4. Estructura LLC y cumplimiento":"4. LLC structure and compliance","LLC Maryland, cláusula fondo 50%, seguros, libros":"Maryland LLC, 50% fund clause, insurance, bookkeeping","5. Infraestructura y oficina":"5. Infrastructure and office","Servidor, publicación en tiendas y oficina":"Server, app store publishing, and office","Zona: Gaithersburg / Montgomery Village":"Area: Gaithersburg / Montgomery Village","Ver Equipo y Apoyo →":"See Team & Support →","Etapa 06 / 06 — Equipo, Historia & Apoyo Buscado":"Stage 06 / 06 — Team, Story & Support Sought","Equipo con arraigo local y próximos pasos.":"A team rooted in the community and next steps.","Abrir Anexo Técnico: Marco Lógico y Glosario":"Open Technical Annex: Logical Framework & Glossary","Historia del Cofundador y Equipo":"Co-founder's Story & Team","Del asiento del conductor al diseño de EFL":"From the driver's seat to EFL's design","Cofundador y CEO · Gaithersburg, MD":"Co-founder & CEO · Gaithersburg, MD","Inmigrante salvadoreño en Gaithersburg. Experiencia en diseño de proyectos en El Salvador y experiencia directa como driver de delivery y trabajador local en Maryland. Conoce el problema desde adentro del carro, no desde una oficina.":"Salvadoran immigrant in Gaithersburg. Experience in project design in El Salvador and direct experience as a delivery driver and local worker in Maryland. He knows the problem from inside the car, not from an office.","Desarrollo y Diseño":"Development & Design","Desarrolla y diseña las tres aplicaciones y ya entregó la cadena completa funcionando.":"Develops and designs the three apps and has already delivered the full working chain.","Publicidad":"Advertising","Encargado de la publicidad y difusión local: campaña, materiales y presencia de EFL en la comunidad.":"In charge of advertising and local outreach: campaign, materials, and EFL's presence in the community.","Administración":"Administration","En definición":"Being defined","Rol de administración y relaciones con restaurantes y trabajadores de la zona, aún en definición.":"Administration role and relationships with local restaurants and workers, still being defined.","No buscamos vender una idea: buscamos acompañamiento para convertir una prueba que ya funcionó en un piloto medible.":"We are not looking to sell an idea: we seek support to turn a test that already worked into a measurable pilot.","01 · Primer Paso":"01 · First Step","Consulta Exploratoria con Organizaciones de Apoyo":"Exploratory Conversation with Support Organizations","Conversación inicial sin compromiso con":"Initial no-commitment conversation with","(Silver Spring) y":"(Silver Spring) and","(Baltimore) para validar encaje territorial en el condado de Montgomery.":"(Baltimore) to validate territorial fit in Montgomery County.","02 · Rigor Legal y Financiero":"02 · Legal and Financial Rigor","Asistencia Técnica Legal / Cooperativa y Financiera":"Legal / Cooperative and Financial Technical Assistance","Definir la estructura legal/cooperativa en Maryland (LLC + cláusula del fondo del 50%), proyecciones financieras y diseño formal del piloto sin improvisar.":"Define the legal/cooperative structure in Maryland (LLC + 50% fund clause), financial projections, and a formal pilot design — no improvisation.","03 · Impulso del Piloto":"03 · Pilot Boost","Ruta a Capital Semilla Paciente (BRED, LEDC)":"Path to Patient Seed Capital (BRED, LEDC)","Capital paciente adaptado al ritmo real del proyecto para financiar campaña y operación durante los 3 meses hasta sostenerse con sus propias órdenes.":"Patient capital adapted to the project's real pace to fund the campaign and operations for 3 months until it can sustain itself on its own orders.","Explorar Matriz de Marco Lógico, Árboles y Glosario →":"Explore the Logical Framework Matrix, Trees & Glossary →","Anterior":"Previous","Siguiente Etapa":"Next Stage","Siguiente":"Next","Anexo Técnico · Eat for less (EFL) · Gaithersburg, MD":"Technical Annex · Eat for less (EFL) · Gaithersburg, MD","Marco Lógico, Árboles y Glosario":"Logical Framework, Trees & Glossary","Matriz de Marco Lógico":"Logical Framework Matrix","Árboles de Problemas y Objetivos":"Problem & Objective Trees","Glosario en Palabras Simples":"Glossary in Plain Words","Nivel":"Level","Resumen Narrativo":"Narrative Summary","Indicadores Verificables":"Verifiable Indicators","Medios de Verificación":"Means of Verification","Supuestos":"Assumptions","Fin":"Goal","Contribuir a que el ingreso del delivery permanezca en la economía local de Gaithersburg / Montgomery Village.":"Help delivery revenue stay in the local economy of Gaithersburg / Montgomery Village.","% del valor de cada orden que queda en restaurante y driver local; ingreso retenido en la comunidad durante el piloto.":"% of each order's value that stays with local restaurants and drivers; revenue retained in the community during the pilot.","Registros de la plataforma: reparto por orden.":"Platform records: per-order split.","La comunidad valora y usa una alternativa local.":"The community values and uses a local alternative.","Propósito":"Purpose","Probar en un piloto de 3 meses que una plataforma local con reparto justo puede operar y sostenerse con su ingreso por órdenes.":"Prove in a 3-month pilot that a local platform with a fair split can operate and sustain itself on its order revenue.","Órdenes completadas; ingreso de la plataforma por orden; cobertura de costos fijos al mes 3; repetición de clientes y restaurantes.":"Completed orders; platform revenue per order; fixed costs covered by month 3; repeat customers and restaurants.","Reportes de la plataforma, contabilidad separada, encuestas breves.":"Platform reports, separate accounting, short surveys.","Restaurantes y drivers se inscriben; hay demanda local suficiente.":"Restaurants and drivers sign up; enough local demand exists.","Componente 1:":"Component 1:","Plataforma operando":"Platform operating","Tres aplicaciones (cliente, restaurante, driver) funcionando con reparto visible y canal de recogida.":"Three apps (customer, restaurant, driver) running with a visible split and a pickup channel.","Órdenes de principio a fin sin fallas críticas; tiempo de entrega; ganancia real por milla del driver.":"End-to-end orders without critical failures; delivery time; real driver earnings per mile.","Registros de órdenes, GPS, fotos de recogida.":"Order records, GPS, pickup photos.","Kevin mantiene desarrollo y diseño; tiendas de aplicaciones aprueban publicación.":"Kevin maintains development and design; app stores approve publishing.","Componente 2:":"Component 2:","Red local activa":"Active local network","Restaurantes y drivers de la zona inscritos y activos por franja.":"Local restaurants and drivers signed up and active by time slot.","6 restaurantes (dos por tipo de comida) y unos 15 drivers inscritos al invitar clientes; drivers activos por franja con movimiento real.":"6 restaurants (two per cuisine type) and about 15 drivers signed up when inviting customers; active drivers per time slot with real volume.","Registros de inscripción y actividad.":"Sign-up and activity records.","La oferta local acepta la comisión del 10% sobre la comida.":"Local restaurants accept the 10% commission on food.","Componente 3:":"Component 3:","Campaña publicitaria":"Advertising campaign","Campaña local diseñada, ejecutada y evaluada para dar a conocer EFL.":"Local campaign designed, executed, and evaluated to make EFL known.","Alcance local, clientes nuevos, costo por cliente adquirido, restaurantes y drivers reclutados por la campaña.":"Local reach, new customers, cost per acquired customer, restaurants and drivers recruited by the campaign.","Reporte de campaña y evaluación.":"Campaign report and evaluation.","La pauta local llega a la población meta de la zona.":"Local media reaches the target population in the area.","Componente 4:":"Component 4:","Estructura y fondo":"Structure and fund","LLC creada, contabilidad separada y cláusula del fondo del 50% revisada legalmente.":"LLC formed, separate accounting, and legally reviewed 50% fund clause.","LLC registrada; libros separados; cláusula escrita y revisada.":"LLC registered; separate books; clause written and reviewed.","Documentos legales y contables.":"Legal and accounting documents.","Asistencia técnica legal disponible; estructura viable en Maryland.":"Legal technical assistance available; structure viable in Maryland.","Actividades":"Activities","1) Crear LLC y estructura legal. 2) Publicar aplicaciones y servidor. 3) Reclutar restaurantes y drivers. 4) Diseñar, ejecutar y evaluar campaña. 5) Operar el piloto 3 meses con equipo técnico y de operación. 6) Medir y evaluar resultados al cierre.":"1) Form LLC and legal structure. 2) Publish apps and server. 3) Recruit restaurants and drivers. 4) Design, run, and evaluate the campaign. 5) Operate the pilot for 3 months with a technical and operations team. 6) Measure and evaluate results at closing.","Cronograma cumplido; presupuesto ejecutado por línea: campaña, equipo técnico, operación/administración, estructura/cumplimiento, infraestructura/oficina.":"Schedule met; budget executed by line: campaign, technical team, operations/administration, structure/compliance, infrastructure/office.","Cronograma, facturas, reportes mensuales.":"Schedule, invoices, monthly reports.","Apoyo técnico y financiero aprobado; equipo contratado a tiempo.":"Technical and financial support approved; team hired on time.","Hipótesis central del piloto:":"Central pilot hypothesis:","Con apoyo para campaña y equipo durante 3 meses, EFL alcanza un volumen de órdenes cuyo ingreso cubre sus costos fijos, y la plataforma puede pagar su equipo sin apoyo externo después del piloto. Si no se cumple, el piloto lo demuestra con números y se aprende barato.":"With support for the campaign and team for 3 months, EFL reaches an order volume whose revenue covers its fixed costs, and the platform can pay its team without external support after the pilot. If not met, the pilot proves it with numbers and the lesson is cheap.","Diagnóstico · Árbol de Problemas":"Diagnosis · Problem Tree","Problema Central":"Core Problem","Las plataformas grandes de delivery drenan la economía local de Gaithersburg / Montgomery Village: cada orden mueve dinero fuera de la comunidad que cocinó, manejó y pagó.":"Big delivery platforms drain the local economy of Gaithersburg / Montgomery Village: every order moves money out of the community that cooked, drove, and paid.","Causas Directas":"Direct Causes","Comisiones altas al restaurante, calculadas sobre el total de la orden.":"High restaurant commissions calculated on the order total.","Reparto opaco: el driver no sabe cuánto le queda por milla tras gasolina y desgaste; el cliente paga cargos que no entiende.":"Opaque split: the driver doesn't know what's left per mile after gas and wear; the customer pays fees they don't understand.","La plataforma retiene la ganancia; drivers y restaurantes no participan del resultado.":"The platform keeps the profit; drivers and restaurants don't share in the result.","Efectos":"Effects","Restaurantes locales con márgenes apretados.":"Local restaurants with squeezed margins.","Drivers con ingreso inestable y sin claridad.":"Drivers with unstable income and no clarity.","Dinero que sale de la comunidad en cada orden.":"Money leaving the community on every order.","Estrategia · Árbol de Objetivos":"Strategy · Objective Tree","Objetivo Central":"Core Objective","El dinero del delivery se queda en casa, en drivers y restaurantes locales, con un reparto simple, visible y justo.":"Delivery money stays at home, with local drivers and restaurants, through a simple, visible, and fair split.","Medios de Acción":"Means of Action","Comisión baja y clara: 10% solo sobre la comida.":"Low, clear commission: 10% on food only.","Milla transparente: $2.00/milla ($1.80 driver y $0.20 plataforma); propina 100% del driver.":"Transparent mileage: $2.00/mile ($1.80 driver and $0.20 platform); 100% of the tip to the driver.","Un driver, una orden a la vez.":"One driver, one order at a time.","Fondo del 50% de la utilidad neta para drivers activos.":"50% of net profit fund for active drivers.","Piloto local medible de 3 meses con campaña y equipo de operación.":"Measurable 3-month local pilot with campaign and operations team.","Organización sin fines de lucro de Baltimore que ayuda a crear cooperativas de trabajadores con asesoría y financiamiento paciente.":"Baltimore nonprofit that helps create worker cooperatives with advising and patient financing.","Centro que asesora pequeños negocios en español, con oficina en Silver Spring. Primero consejería y plan de negocio; después conexión con préstamos.":"Center that advises small businesses in Spanish, with an office in Silver Spring. First counseling and a business plan; then connections to loans.","Financiamiento / capital paciente":"Financing / patient capital","Dinero que no exige retorno rápido; acepta esperar años con intereses bajos o flexibles para que la cooperativa sobreviva y beneficie a la comunidad.":"Money that doesn't demand a quick return; it agrees to wait years with low or flexible interest so the cooperative survives and benefits the community.","Capital semilla":"Seed capital","El dinero inicial para arrancar algo que todavía no se sostiene solo: cubre los costos del piloto mientras las órdenes aún no pagan los gastos fijos.":"The initial money to start something that doesn't yet sustain itself: it covers pilot costs while orders don't yet pay fixed expenses.","Asistencia técnica":"Technical assistance","Ayuda de expertos (no dinero): asesoría legal o financiera para definir la estructura en Maryland y redactar la cláusula del fondo del 50% sin improvisar.":"Expert help (not money): legal or financial advice to define the Maryland structure and draft the 50% fund clause without improvising.","Cooperativa de trabajadores":"Worker cooperative","Empresa donde los trabajadores son dueños en conjunto y participan de las ganancias y de las decisiones, en vez de que un solo dueño se quede con todo.":"A company where workers own it together and share in profits and decisions, instead of one owner keeping everything.","Utilidad neta":"Net profit","Lo que queda de ganancia después de pagar todos los gastos. Si EFL ingresa $2,800 y gasta $2,000, la utilidad neta es $800 y el 50% ($400) va al fondo de drivers.":"What's left of earnings after paying all expenses. If EFL brings in $2,800 and spends $2,000, net profit is $800 and 50% ($400) goes to the drivers' fund.","Piloto":"Pilot","Una prueba pequeña y con fecha de fin, antes de crecer. Sirve para medir con números reales si la idea funciona, gastando poco.":"A small test with an end date, before growing. It measures with real numbers whether the idea works, spending little.","Consulta exploratoria":"Exploratory conversation","Primera conversación sin compromiso para preguntar si la organización atiende nuestra zona, si acompaña proyectos como este y qué necesitaría ver.":"First no-commitment conversation to ask whether the organization serves our area, supports projects like this, and what it would need to see."};
     const EN_BLOCKS = {"slide1p1":"<strong>Eat for less</strong> was not born in a boardroom, but in the streets of <strong>Gaithersburg / Montgomery Village</strong>. Martin Segovia — a Salvadoran immigrant with previous experience in project design in El Salvador — experienced firsthand the reality of local work and of driving as a delivery driver in Maryland.","slide1p2":"From the driver's seat he observed the same cycle day after day: the big platforms extract the value of every order outside the neighborhood; <strong>drivers lose first</strong> with no clarity on how much is left after gas and wear, <strong>local restaurants lose</strong> with commissions on the total and <strong>customers lose</strong> with opaque fees.","slide1dark":"Instead of competing as just another discount app, EFL redesigned the economic architecture from the ground up: a low <strong>10% commission on food only</strong>, <strong>$1.80/mile + 100% tip</strong> for the driver, and a <strong>50% cooperative fund</strong> of net profit.","slide2intro":"<strong>The idea in one sentence:</strong> Eat for less is a local delivery platform designed so that <strong>the money stays at home</strong>: with the drivers and restaurants of the community, not in a distant corporation. It does not seek to compete head-on with the big platforms; it seeks to prove — at small scale, in a single neighborhood of Gaithersburg / Montgomery Village — that a platform can charge little, say it clearly on screen, and share part of its profit with the people who do the work.","slide4honest":"This is an internal test, not a commercial launch. Adjustments are in progress: <strong>improving the restaurant interface</strong>, adding <strong>extras options on dishes</strong> and <strong>verifying that the delivery split is deducted exactly</strong> as designed for every order.","slide5dest":"Clear destination: <strong>1) Local advertising campaign</strong> and <strong>2) Technical and operations team for the 3 months</strong>. The amount is not invented: it is finalized with quotes for these 5 lines:"};
@@ -2662,6 +2926,72 @@
     }
 
     /* ===================================================================== */
+    /* PANTALLA DE MARCA (INTRO / CIERRE CON LOGO SOBRE FONDO VERDE)         */
+    /* ===================================================================== */
+    const BRAND_LINES = {
+      es: { intro: 'El dinero se queda en casa.', outro: 'Gracias' },
+      en: { intro: 'The money stays at home.', outro: 'Thank you' }
+    };
+    const BRAND_CURTAIN = { active: false, leaving: false, timer: null, leaveTimer: null, resolve: null };
+
+    function isBrandCurtainActive() {
+      return BRAND_CURTAIN.active || BRAND_CURTAIN.leaving;
+    }
+
+    function playBrandCurtain(mode, options) {
+      const el = document.getElementById('brand-curtain');
+      if (!el || prefersReducedMotion() || isBrandCurtainActive()) return Promise.resolve(false);
+      const opts = options || {};
+      const hold = typeof opts.hold === 'number' ? opts.hold : 1350;
+      const variant = mode === 'outro' ? 'outro' : 'intro';
+      const lines = BRAND_LINES[currentLang] || BRAND_LINES.es;
+
+      BRAND_CURTAIN.active = true;
+      el.setAttribute('data-mode', mode);
+      const line = document.getElementById('brand-curtain-line');
+      if (line) line.textContent = lines[variant];
+      const bar = el.querySelector('.brand-bar > span');
+      if (bar) bar.style.animationDuration = Math.max(420, hold - 380) + 'ms';
+
+      el.classList.remove('is-leaving', 'is-active');
+      void el.offsetWidth;
+      el.classList.add('is-active');
+
+      return new Promise(function(resolve) {
+        BRAND_CURTAIN.resolve = resolve;
+        BRAND_CURTAIN.timer = setTimeout(function() { dismissBrandCurtain(); }, hold);
+      });
+    }
+
+    function finishBrandCurtain() {
+      const el = document.getElementById('brand-curtain');
+      if (!el) return;
+      if (BRAND_CURTAIN.leaveTimer) { clearTimeout(BRAND_CURTAIN.leaveTimer); BRAND_CURTAIN.leaveTimer = null; }
+      BRAND_CURTAIN.leaving = false;
+      el.classList.remove('is-active', 'is-leaving');
+      const res = BRAND_CURTAIN.resolve;
+      BRAND_CURTAIN.resolve = null;
+      if (res) res(true);
+    }
+
+    function dismissBrandCurtain() {
+      const el = document.getElementById('brand-curtain');
+      if (!el || !BRAND_CURTAIN.active) return;
+      BRAND_CURTAIN.active = false;
+      if (BRAND_CURTAIN.timer) { clearTimeout(BRAND_CURTAIN.timer); BRAND_CURTAIN.timer = null; }
+      if (prefersReducedMotion()) { finishBrandCurtain(); return; }
+      BRAND_CURTAIN.leaving = true;
+      el.classList.add('is-leaving');
+      BRAND_CURTAIN.leaveTimer = setTimeout(finishBrandCurtain, 800);
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!BRAND_CURTAIN.active) return;
+      const el = document.getElementById('brand-curtain');
+      if (el && e.target && el.contains(e.target)) dismissBrandCurtain();
+    });
+
+    /* ===================================================================== */
     /* NAVEGACIÓN ENTRE ETAPAS                                              */
     /* ===================================================================== */
     function scrollActiveToTop() {
@@ -2847,27 +3177,35 @@
           } catch (e) {}
         }
       }
+      playBrandCurtain('intro', { hold: 1150 });
     }
 
+    let isExitingPresentation = false;
     function exitPresentation() {
-      if (!isPresenting) return;
-      isPresenting = false;
-      document.documentElement.classList.remove('presenting');
-      document.querySelectorAll('#slide-0 [data-present-editable="true"]').forEach(function(el) {
-        el.setAttribute('contenteditable', 'true');
-        el.removeAttribute('data-present-editable');
-      });
-      updatePresentationUI();
+      if (!isPresenting || isExitingPresentation) return;
+      isExitingPresentation = true;
+      const finish = function() {
+        isExitingPresentation = false;
+        if (!isPresenting) return;
+        isPresenting = false;
+        document.documentElement.classList.remove('presenting');
+        document.querySelectorAll('#slide-0 [data-present-editable="true"]').forEach(function(el) {
+          el.setAttribute('contenteditable', 'true');
+          el.removeAttribute('data-present-editable');
+        });
+        updatePresentationUI();
 
-      if (getFullscreenElement()) {
-        const exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (typeof exit === 'function') {
-          try {
-            const result = exit.call(document);
-            if (result && typeof result.catch === 'function') result.catch(function() {});
-          } catch (e) {}
+        if (getFullscreenElement()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (typeof exit === 'function') {
+            try {
+              const result = exit.call(document);
+              if (result && typeof result.catch === 'function') result.catch(function() {});
+            } catch (e) {}
+          }
         }
-      }
+      };
+      playBrandCurtain('outro', { hold: 1500 }).then(finish);
     }
 
     function togglePresentation() {
@@ -2885,6 +3223,14 @@
     /* TECLADO, RUEDA Y GESTO TÁCTIL                                        */
     /* ===================================================================== */
     window.addEventListener('keydown', function(e) {
+      if (isBrandCurtainActive()) {
+        const isModifierCombo = e.ctrlKey || e.metaKey || e.altKey || /^F\d+$/.test(e.key);
+        if (!isModifierCombo && !e.repeat) {
+          e.preventDefault();
+          dismissBrandCurtain();
+        }
+        return;
+      }
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
       const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
       if (modalOpen) {
@@ -2924,6 +3270,7 @@
 
     let wheelTimeout = null;
     window.addEventListener('wheel', function(e) {
+      if (isBrandCurtainActive()) return;
       const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
       if (modalOpen) return;
 
@@ -2950,10 +3297,11 @@
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
       const target = e.target;
-      touchIgnore = !!(target.closest && target.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal, #present-hud'));
+      touchIgnore = isBrandCurtainActive() || !!(target.closest && target.closest('input, textarea, [contenteditable="true"], #nav-menu, #annex-modal, #present-hud, #brand-curtain'));
     }, { passive: true });
 
     window.addEventListener('touchend', function(e) {
+      if (isBrandCurtainActive()) return;
       const modalOpen = !document.getElementById('annex-modal').classList.contains('hidden');
       if (modalOpen || touchIgnore) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
@@ -3099,6 +3447,7 @@
     const prevInit = document.getElementById('btn-prev');
     if (prevInit) prevInit.disabled = true;
     initPreferences();
+    playBrandCurtain('intro', { hold: 1400 });
 
   </script>
 </body>
